@@ -15,6 +15,10 @@ CORS(app)
 def home():
     return render_template("dashboard.html")
 
+@app.route("/advertising")
+def advertising():
+    return render_template("advertising.html")
+
 @app.route("/api/live-data")
 def live_data():
     return jsonify({
