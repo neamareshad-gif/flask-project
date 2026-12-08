@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AbaMelaAI - Advertising</title>
+  <style>
+    body {
+      background: #121212;
+      color: #ffffff;
+      font-family: sans-serif;
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+    input, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      background: #1e1e1e;
+      color: white;
+      border: 1px solid #555;
+      border-radius: 8px;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    button {
+      padding: 10px 14px;
+      margin: 6px 4px 6px 0;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .preview, .saved-ad {
+      background: #1e1e1e;
+      border: 1px solid #444;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: #80cbc4;
+    }
+    .status {
+      color: #80cbc4;
+    }
+  </style>
+</head>
+<body>
+  <h2>📢 Advertising</h2>
+
+  <label for="adTitle">Advertisement Title</label>
+  <input id="adTitle" maxlength="120" placeholder="Write your advertisement title">
+
+  <label for="adText">Advertisement Text</label>
+  <textarea id="adText" maxlength="2000" placeholder="Write your advertisement"></textarea>
+
+  <label for="adLink">Optional Link</label>
+  <input id="adLink" type="url" placeholder="https://example.com">
+
+  <button type="button" onclick="previewAd()">Preview</button>
+  <button type="button" onclick="saveAd()">Save Advertisement</button>
+
+  <p id="status" class="status" aria-live="polite"></p>
+
+  <section id="preview" class="preview" hidden>
+    <h3 id="previewTitle"></h3>
+    <p id="previewText"></p>
+    <p id="previewLink"></p>
+  </section>
+
+  <h3>Saved Advertisements</h3>
+  <div id="savedAds"></div>
+
+  <p><a href="/">← Back to Dashboard</a></p>
+
+  <script>
+    const STORAGE_KEY = "abamela_saved_advertisements";
+
+    function readAds() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function previewAd() {
+      const title = document.getElementById("adTitle").value.trim();
+      const text = document.getElementById("adText").value.trim();
+      const link = document.getElementById("adLink").value.trim();
+
+      document.getElementById("previewTitle").textContent = title;
+      document.getElementById("previewText").textContent = text;
+
+      const linkArea = document.getElementById("previewLink");
+      linkArea.textContent = "";
+
+      if (link) {
+        try {
+          const url = new URL(link);
+          if (url.protocol === "http:" || url.protocol === "https:") {
+            const a = document.createElement("a");
+            a.href = url.href;
+            a.textContent = "Open Advertisement Link";
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            linkArea.appendChild(a);
+          }
+        } catch (error) {
+          linkArea.textContent = "Please enter a valid http or https link.";
+        }
+      }
+
+      document.getElementById("preview").hidden = false;
+      document.getElementById("status").textContent = "Preview updated.";
+    }
+
+    function saveAd() {
+      const title = document.getElementById("adTitle").value.trim();
+      const text = document.getElementById("adText").value.trim();
+      const link = document.getElementById("adLink").value.trim();
+
+      if (!title || !text) {
+        document.getElementById("status").textContent =
+          "Please enter both a title and advertisement text.";
+        return;
+      }
+
+      let safeLink = "";
+      if (link) {
+        try {
+          const url = new URL(link);
+          if (url.protocol === "http:" || url.protocol === "https:") {
+            safeLink = url.href;
+          } else {
+            document.getElementById("status").textContent =
+              "Link must begin with http:// or https://";
+            return;
+          }
+        } catch (error) {
+          document.getElementById("status").textContent =
+            "Please enter a valid link.";
+          return;
+        }
+      }
+
+      const ads = readAds();
+      ads.unshift({
+        id: Date.now(),
+        title: title,
+        text: text,
+        link: safeLink
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ads));
+        renderAds();
+        document.getElementById("status").textContent =
+          "Advertisement saved in this browser.";
+      } catch (error) {
+        document.getElementById("status").textContent =
+          "Could not save. Browser storage may be full or unavailable.";
+      }
+    }
+
+    function deleteAd(id) {
+      const ads = readAds().filter(ad => ad.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ads));
+      renderAds();
+      document.getElementById("status").textContent =
+        "Advertisement deleted.";
+    }
+
+    function renderAds() {
+      const container = document.getElementById("savedAds");
+      container.textContent = "";
+
+      const ads = readAds();
+
+      if (ads.length === 0) {
+        container.textContent = "No advertisements saved yet.";
+        return;
+      }
+
+      ads.forEach(ad => {
+        const card = document.createElement("div");
+        card.className = "saved-ad";
+
+        const title = document.createElement("h4");
+        title.textContent = ad.title;
+        card.appendChild(title);
+
+        const text = document.createElement("p");
+        text.textContent = ad.text;
+        card.appendChild(text);
+
+        if (ad.link) {
+          const link = document.createElement("a");
+          link.href = ad.link;
+          link.textContent = "Advertisement Link";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          card.appendChild(link);
+        }
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => deleteAd(ad.id));
+        card.appendChild(remove);
+
+        container.appendChild(card);
+      });
+    }
+
+    renderAds();
+  </script>
+</body>
+</html>

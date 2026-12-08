@@ -192,7 +192,11 @@ function closeAppMore() {
 }
 
 function openAppPage(page) {
-    // የእያንዳንዱን አገልግሎት ገጽ በቀጣይ እናገናኛለን።
+    if (page === "advertising") {
+        window.location.href = "/advertising";
+        return;
+    }
+    // ሌሎች አገልግሎቶች እንደቀድሞው ይቆያሉ።
     console.log("Selected App More page:", page);
 }
 </script>
