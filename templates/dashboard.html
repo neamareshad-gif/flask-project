@@ -1,59 +1,47 @@
 <!DOCTYPE html>
-<html lang="am">
+<html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🚀 Smart AI Dashboard V6</title>
-  <link rel="manifest" href="/static/manifest.json" />
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #0f172a; }
-    h2 { margin-top: 0; font-size: 20px; }
-    #tools, #appMoreMenu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    button { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #0f172a; font-size: 14px; cursor: pointer; }
-    button:active { background: #e2e8f0; }
-    #settingsPanel { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
-    .chat-controls { display: flex; gap: 6px; margin-bottom: 12px; }
-    #input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
-    #chat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-    #chat > div { background: #ffffff; padding: 10px 12px; border-radius: 8px; border: 1px solid #e2e8f0; word-break: break-word; }
-  </style>
+  <link rel="manifest" href="/static/manifest.json">
 </head>
 <body>
 
 <h2>🚀 Smart AI Dashboard V6</h2>
 
+<!-- ABA MELA TOOLS -->
 <div id="tools">
   <button type="button" onclick="window.scrollTo(0,0)">🏠 Home</button>
   <button type="button" onclick="document.getElementById('input').focus()">💬 Chat</button>
   <button type="button" onclick="document.getElementById('mic').click()">🎤 Voice Input</button>
   <button type="button" onclick="readAloud()">📖 Read Aloud</button>
-  <button type="button" id="langBtn" onclick="toggleLanguage()">🌐 Language (አማርኛ)</button>
+  <button type="button" onclick="toggleLanguage()">🌐 Language</button>
   <button type="button" onclick="document.getElementById('imagePicker').click()">🖼️ Image</button>
   <button type="button" onclick="toggleSettings()">⚙️ Settings</button>
 </div>
 
 <div id="settingsPanel" hidden>
-  <p style="margin-top:0;"><strong>⚙️ Aba Mela Settings</strong></p>
+  <p>⚙️ Aba Mela Settings</p>
   <label for="readText">Text to read aloud:</label>
-  <input id="readText" placeholder="Type text to read..." style="padding:6px; border:1px solid #ccc; border-radius:6px;" />
+  <input id="readText" placeholder="Type text to read..." />
   <input id="imagePicker" type="file" accept="image/*" hidden />
-  <div id="imagePreview" style="margin-top:10px;"></div>
+  <div id="imagePreview"></div>
 </div>
+<!-- END ABA MELA TOOLS -->
 
-<div class="chat-controls">
-  <input id="input" placeholder="Type or speak..." />
-  <button type="button" id="send">Send</button>
-  <button type="button" id="mic">🎤</button>
-</div>
-
+<input id="input" placeholder="Type or speak..." />
+<button type="button" id="send">Send</button>
+<button type="button" id="mic">🎤</button>
 <div id="chat"></div>
 
+<!-- ABA MELA APP MORE -->
 <div id="appMore">
-  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu" style="background:#0f172a; color:#ffffff; font-weight:bold;">
+  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu">
     ☰ App More
   </button>
 
-  <div id="appMoreMenu" hidden style="margin-top:10px;">
+  <div id="appMoreMenu" hidden>
     <button type="button" onclick="openAppPage('advertising')">📢 Advertising</button>
     <button type="button" onclick="openAppPage('search')">🔎 Search</button>
     <button type="button" onclick="openAppPage('social')">📣 Social Media Broadcast</button>
@@ -71,97 +59,79 @@
   </div>
 </div>
 
-<div id="appServiceModal" hidden style="position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; display:none; align-items:center; justify-content:center; padding:16px;">
-  <div style="background:#ffffff; color:#111111; width:100%; max-width:480px; border-radius:12px; padding:20px; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e7eb; padding-bottom:10px; margin-bottom:14px;">
-      <h3 id="serviceModalTitle" style="margin:0; font-size:18px;">Service</h3>
-      <button type="button" onclick="closeServiceModal()" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:6px 12px;">✕ ዝጋ</button>
-    </div>
-    <div id="serviceModalBody" style="font-size:15px; line-height:1.5;"></div>
+<!-- የማስታወቂያ መክፈቻ ሳጥን -->
+<div id="adBox" hidden style="border:2px solid #16a34a; padding:12px; margin-top:10px; border-radius:8px; background:#f0fdf4;">
+  <h3 id="adBoxTitle" style="margin-top:0;">📢 Advertising</h3>
+  <div id="adFormArea">
+    <input id="adTitleInput" type="text" placeholder="የማስታወቂያ ርዕስ..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
+    <textarea id="adDescInput" rows="3" placeholder="ዝርዝር መልዕክት እና ስልክ..." style="width:95%; padding:8px; margin-bottom:8px;"></textarea><br/>
+    <button type="button" onclick="submitAdToChat()">🚀 ማስታወቂያውን አውጣ</button>
+    <button type="button" onclick="closeAdBox()">✕ ዝጋ</button>
+  </div>
+  <div id="otherServiceArea" hidden>
+    <p id="otherServiceText"></p>
+    <button type="button" onclick="closeAdBox()">✕ ዝጋ</button>
   </div>
 </div>
+<!-- END ABA MELA APP MORE -->
 
 <script>
-const input = document.getElementById("input");
-const sendBtn = document.getElementById("send");
-const micBtn = document.getElementById("mic");
-const chat = document.getElementById("chat");
-const imagePicker = document.getElementById("imagePicker");
-const imagePreview = document.getElementById("imagePreview");
+let input = document.getElementById("input");
+let sendBtn = document.getElementById("send");
+let micBtn = document.getElementById("mic");
+let chat = document.getElementById("chat");
 let currentLang = "am-ET";
 
 function toggleLanguage() {
-  const langBtn = document.getElementById("langBtn");
   currentLang = (currentLang === "am-ET") ? "en-US" : "am-ET";
-  if (langBtn) langBtn.innerText = currentLang === "am-ET" ? "🌐 Language (አማርኛ)" : "🌐 Language (English)";
+  addMessage("🌐 Language: " + currentLang);
 }
 
-if (imagePicker) {
-  imagePicker.addEventListener("change", (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const panel = document.getElementById("settingsPanel");
-      if (panel) panel.hidden = false;
-      if (imagePreview) imagePreview.innerHTML = '<img src="' + e.target.result + '" alt="Selected" style="max-width:100%; max-height:180px; border-radius:8px;" />';
-      addMessage("🖼️ ፎቶ ተመርጧል፦ " + file.name);
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-if (micBtn) {
-  micBtn.onclick = () => {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) { alert("ይህ ብራውዘር የድምፅ መቅጃ አይደግፍም።"); return; }
-    const recognition = new SpeechRec();
-    recognition.lang = currentLang;
-    recognition.onresult = (event) => { if (input) input.value = event.results[0][0].transcript; };
-    recognition.start();
+micBtn.onclick = () => {
+  let SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) return;
+  let recognition = new SpeechRec();
+  recognition.lang = currentLang;
+  recognition.onresult = (event) => {
+    input.value = event.results[0][0].transcript;
   };
-}
+  recognition.start();
+};
 
 function speak(text) {
-  if (!("speechSynthesis" in window)) return;
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = /[\u1200-\u137F]/.test(text) ? "am-ET" : (currentLang || "en-US");
+  let speech = new SpeechSynthesisUtterance(text);
+  if (/[\u1200-\u137F]/.test(text)) {
+    speech.lang = "am-ET";
+  } else {
+    speech.lang = "en-US";
+  }
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);
 }
 
 function addMessage(text) {
-  if (!chat) return;
-  const div = document.createElement("div");
+  let div = document.createElement("div");
   div.innerText = text;
   chat.appendChild(div);
 }
 
-function sendMessage() {
-  if (!input) return;
-  const text = input.value.trim();
+sendBtn.onclick = () => {
+  let text = input.value;
   if (!text) return;
-  addMessage("👤 " + text);
   input.value = "";
   fetch("/api/ai", {
     method: "POST",
-    body: JSON.stringify({ message: text }),
-    headers: { "Content-Type": "application/json" }
+    body: JSON.stringify({message: text}),
+    headers: {"Content-Type": "application/json"}
   })
   .then(res => res.json())
   .then(data => {
     addMessage("🤖 " + data.response);
-    setTimeout(() => speak(data.response), 200);
-  })
-  .catch(() => addMessage("⚠️ ከሰርቨር ጋር መገናኘት አልተቻለም።"));
-}
-
-if (sendBtn) sendBtn.onclick = sendMessage;
-if (input) {
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { e.preventDefault(); sendMessage(); }
+    setTimeout(() => {
+      speak(data.response);
+    }, 200);
   });
-}
+};
 
 function toggleSettings() {
   const panel = document.getElementById("settingsPanel");
@@ -196,58 +166,46 @@ function closeAppMore() {
   button.setAttribute("aria-expanded", "false");
 }
 
-function closeServiceModal() {
-  const modal = document.getElementById("appServiceModal");
-  if (modal) { modal.hidden = true; modal.style.display = "none"; }
+function closeAdBox() {
+  document.getElementById("adBox").hidden = true;
 }
 
 function openAppPage(page) {
-  const modal = document.getElementById("appServiceModal");
-  const titleEl = document.getElementById("serviceModalTitle");
-  const bodyEl = document.getElementById("serviceModalBody");
   closeAppMore();
+  const adBox = document.getElementById("adBox");
+  const adTitle = document.getElementById("adBoxTitle");
+  const adFormArea = document.getElementById("adFormArea");
+  const otherArea = document.getElementById("otherServiceArea");
+  const otherText = document.getElementById("otherServiceText");
+
+  adBox.hidden = false;
 
   if (page === "advertising") {
-    titleEl.innerText = "📢 Advertising / ማስታወቂያ";
-    bodyEl.innerHTML = '<p style="margin-top:0;">የንግድ ወይም የአገልግሎት ማስታወቂያዎን እዚህ ያስገቡ፦</p>' +
-      '<input id="adTitleInput" type="text" placeholder="የማስታወቂያ ርዕስ..." style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box;">' +
-      '<textarea id="adDescInput" rows="3" placeholder="ዝርዝር መልዕክት እና ስልክ ቁጥር..." style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box;"></textarea>' +
-      '<button type="button" onclick="submitAdToChat()" style="width:100%; background:#16a34a; color:#fff; border:none; padding:10px; border-radius:6px; font-weight:bold;">🚀 ማስታወቂያውን አውጣ (Publish)</button>';
-    modal.hidden = false;
-    modal.style.display = "flex";
+    adTitle.innerText = "📢 Advertising / ማስታወቂያ";
+    adFormArea.hidden = false;
+    otherArea.hidden = true;
+  } else {
+    adTitle.innerText = "📌 " + page.toUpperCase();
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "የ " + page + " አገልግሎት ተከፍቷል።";
+  }
+}
+
+function submitAdToChat() {
+  const title = document.getElementById("adTitleInput").value.trim();
+  const desc = document.getElementById("adDescInput").value.trim();
+  if (!title || !desc) {
+    alert("እባክዎ የማስታወቂያውን ርዕስ እና ዝርዝር ያስገቡ።");
     return;
   }
+  closeAdBox();
+  addMessage("📢 [ማስታወቂያ] " + title + " — " + desc);
+  speak("ማስታወቂያዎ ተለጥፏል");
+}
 
-  const serviceNames = {
-    search: "🔎 Search / ፍለጋ",
-    social: "📣 Social Media Broadcast",
-    tutorial: "📚 Tutorial / መመሪያ",
-    commodities: "🛒 Commodities / ሸቀጦች",
-    network: "📡 Telecommunications & Network",
-Use code with caution.
-coding: "💻 Coding Guideline",
-location: "📍 Location & Mapping",
-email: "✉️ Email Address",
-users: "👥 Customers / Users",
-login: "🔐 Login / መግቢያ",
-register: "📝 Register / መመዝገቢያ",
-logout: "🚪 Logout / መውጫ"
-};
-titleEl.innerText = serviceNames[page] || page;
-bodyEl.innerHTML = 'የ ' + (serviceNames[page] || page) + ' አገልግሎት ተከፍቷል።';
-modal.hidden = false;
-modal.style.display = "flex";
-}
-function submitAdToChat() {
-const title = document.getElementById("adTitleInput").value.trim();
-const desc = document.getElementById("adDescInput").value.trim();
-if (!title || !desc) { alert("እባክዎ የማስታወቂያውን ርዕስ እና ዝርዝር ያስገቡ።"); return; }
-closeServiceModal();
-addMessage("📢 [ማስታወቂያ] " + title + " — " + desc);
-speak("ማስታወቂያዎ ተለጥፏል");
-}
 if ("serviceWorker" in navigator) {
-navigator.serviceWorker.register("/static/service-worker.js").catch(() => {});
+  navigator.serviceWorker.register("/static/service-worker.js");
 }
 </script>
 </body>
