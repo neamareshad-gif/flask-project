@@ -10,7 +10,6 @@
 
 <h2>🚀 Smart AI Dashboard V6</h2>
 
-<!-- ABA MELA TOOLS -->
 <div id="tools">
   <button type="button" onclick="window.scrollTo(0,0)">🏠 Home</button>
   <button type="button" onclick="document.getElementById('input').focus()">💬 Chat</button>
@@ -28,19 +27,14 @@
   <input id="imagePicker" type="file" accept="image/*" hidden />
   <div id="imagePreview"></div>
 </div>
-<!-- END ABA MELA TOOLS -->
 
 <input id="input" placeholder="Type or speak..." />
 <button type="button" id="send">Send</button>
 <button type="button" id="mic">🎤</button>
 <div id="chat"></div>
 
-<!-- ABA MELA APP MORE -->
 <div id="appMore">
-  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu">
-    ☰ App More
-  </button>
-
+  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu">☰ App More</button>
   <div id="appMoreMenu" hidden>
     <button type="button" onclick="openAppPage('advertising')">📢 Advertising</button>
     <button type="button" onclick="openAppPage('search')">🔎 Search</button>
@@ -59,7 +53,6 @@
   </div>
 </div>
 
-<!-- የማስታወቂያ እና የምርት ፎቶ መጫኛ ሳጥን -->
 <div id="adBox" hidden style="border:2px solid #16a34a; padding:12px; margin-top:10px; border-radius:8px; background:#f0fdf4;">
   <h3 id="adBoxTitle" style="margin-top:0;">📢 Advertising</h3>
   <div id="adFormArea">
@@ -68,7 +61,7 @@
     <label for="adImageInput" style="display:block; margin-bottom:4px; font-weight:bold;">🖼️ የምርት ፎቶ ይምረጡ (አማራጭ)፦</label>
     <input id="adImageInput" type="file" accept="image/*" onchange="previewAdImage(event)" style="margin-bottom:8px;" /><br/>
     <div id="adImagePreview" style="margin-bottom:8px;"></div>
-    <button type="button" onclick="submitAdToChat()">🚀 ማስታወቂያውን አውጣ</button>
+    <button type="button" id="publishAdBtn" onclick="submitAdToChat()">🚀 ማስታወቂያውን አውጣ</button>
     <button type="button" onclick="closeAdBox()">✕ ዝጋ</button>
   </div>
   <div id="otherServiceArea" hidden>
@@ -76,7 +69,6 @@
     <button type="button" onclick="closeAdBox()">✕ ዝጋ</button>
   </div>
 </div>
-<!-- END ABA MELA APP MORE -->
 
 <script>
 let input = document.getElementById("input");
@@ -96,19 +88,13 @@ micBtn.onclick = () => {
   if (!SpeechRec) return;
   let recognition = new SpeechRec();
   recognition.lang = currentLang;
-  recognition.onresult = (event) => {
-    input.value = event.results[0][0].transcript;
-  };
+  recognition.onresult = (event) => { input.value = event.results[0][0].transcript; };
   recognition.start();
 };
 
 function speak(text) {
   let speech = new SpeechSynthesisUtterance(text);
-  if (/[\u1200-\u137F]/.test(text)) {
-    speech.lang = "am-ET";
-  } else {
-    speech.lang = "en-US";
-  }
+  speech.lang = /[\u1200-\u137F]/.test(text) ? "am-ET" : "en-US";
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);
 }
@@ -131,9 +117,7 @@ sendBtn.onclick = () => {
   .then(res => res.json())
   .then(data => {
     addMessage("🤖 " + data.response);
-    setTimeout(() => {
-      speak(data.response);
-    }, 200);
+    setTimeout(() => speak(data.response), 200);
   });
 };
 
@@ -170,9 +154,7 @@ function closeAppMore() {
   button.setAttribute("aria-expanded", "false");
 }
 
-function closeAdBox() {
-  document.getElementById("adBox").hidden = true;
-}
+function closeAdBox() { document.getElementById("adBox").hidden = true; }
 
 function openAppPage(page) {
   closeAppMore();
@@ -181,9 +163,7 @@ function openAppPage(page) {
   const adFormArea = document.getElementById("adFormArea");
   const otherArea = document.getElementById("otherServiceArea");
   const otherText = document.getElementById("otherServiceText");
-
   adBox.hidden = false;
-
   if (page === "advertising") {
     adTitle.innerText = "📢 Advertising / ማስታወቂያ";
     adFormArea.hidden = false;
@@ -199,11 +179,7 @@ function openAppPage(page) {
 function previewAdImage(event) {
   const file = event.target.files[0];
   const preview = document.getElementById("adImagePreview");
-  if (!file) {
-    selectedAdImageData = "";
-    preview.innerHTML = "";
-    return;
-  }
+  if (!file) { selectedAdImageData = ""; preview.innerHTML = ""; return; }
   const reader = new FileReader();
   reader.onload = function(e) {
     selectedAdImageData = e.target.result;
@@ -212,52 +188,67 @@ function previewAdImage(event) {
   reader.readAsDataURL(file);
 }
 
-function submitAdToChat() {
-  const title = document.getElementById("adTitleInput").value.trim();
-  const desc = document.getElementById("adDescInput").value.trim();
-  if (!title || !desc) {
-    alert("እባክዎ የማስታወቂያውን ርዕስ እና ዝርዝር ያስገቡ።");
-    return;
-  }
-
+function renderAdCard(ad) {
   const card = document.createElement("div");
   card.style.border = "1px solid #16a34a";
   card.style.padding = "10px";
   card.style.margin = "8px 0";
   card.style.borderRadius = "8px";
   card.style.background = "#ffffff";
-
   const textP = document.createElement("p");
   textP.style.margin = "0 0 6px 0";
-  textP.innerText = "📢 [ማስታወቂያ] " + title + " — " + desc;
+  const timeTag = ad.created_at ? " (" + ad.created_at + ")" : "";
+  textP.innerText = "📢 [ማስታወቂያ" + timeTag + "] " + ad.title + " — " + ad.description;
   card.appendChild(textP);
-
-  if (selectedAdImageData) {
+  if (ad.image_data) {
     const img = document.createElement("img");
-    img.src = selectedAdImageData;
+    img.src = ad.image_data;
     img.style.maxWidth = "220px";
     img.style.maxHeight = "200px";
     img.style.borderRadius = "6px";
     img.style.display = "block";
     card.appendChild(img);
   }
-
   chat.appendChild(card);
-
-  // ፎርሙን ለቀጣይ ማስታወቂያ ባዶ ያደርጋል
-  document.getElementById("adTitleInput").value = "";
-  document.getElementById("adDescInput").value = "";
-  document.getElementById("adImageInput").value = "";
-  document.getElementById("adImagePreview").innerHTML = "";
-  selectedAdImageData = "";
-
-  closeAdBox();
-  speak("ማስታወቂያዎ ከፎቶ ጋር ተለጥፏል");
 }
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/static/service-worker.js");
+function submitAdToChat() {
+  const title = document.getElementById("adTitleInput").value.trim();
+  const desc = document.getElementById("adDescInput").value.trim();
+  const btn = document.getElementById("publishAdBtn");
+  if (!title || !desc) { alert("እባክዎ የማስታወቂያውን ርዕስ እና ዝርዝር ያስገቡ።"); return; }
+  btn.disabled = true;
+  btn.innerText = "⏳ በመጫን ላይ...";
+  fetch("/api/ads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: title, description: desc, image_data: selectedAdImageData })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.status === "ok" && data.ad) {
+      renderAdCard(data.ad);
+      document.getElementById("adTitleInput").value = "";
+      document.getElementById("adDescInput").value = "";
+      document.getElementById("adImageInput").value = "";
+      document.getElementById("adImagePreview").innerHTML = "";
+      selectedAdImageData = "";
+      closeAdBox();
+      speak("ማስታወቂያዎ በቋሚነት ተቀምጧል");
+    } else { alert("ማስታወቂያውን ማስቀመጥ አልተቻለም።"); }
+  })
+  .catch(() => alert("ከሰርቨር ጋር መገናኘት አልተቻለም።"))
+  .finally(() => { btn.disabled = false; btn.innerText = "🚀 ማስታወቂያውን አውጣ"; });
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  fetch("/api/ads")
+    .then(res => res.json())
+    .then(data => { if (data.ads && Array.isArray(data.ads)) data.ads.reverse().forEach(ad => renderAdCard(ad)); })
+    .catch(() => {});
+});
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/static/service-worker.js");
 </script>
 </body>
 </html>
