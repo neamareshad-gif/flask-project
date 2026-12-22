@@ -59,12 +59,15 @@
   </div>
 </div>
 
-<!-- የማስታወቂያ መክፈቻ ሳጥን -->
+<!-- የማስታወቂያ እና የምርት ፎቶ መጫኛ ሳጥን -->
 <div id="adBox" hidden style="border:2px solid #16a34a; padding:12px; margin-top:10px; border-radius:8px; background:#f0fdf4;">
   <h3 id="adBoxTitle" style="margin-top:0;">📢 Advertising</h3>
   <div id="adFormArea">
-    <input id="adTitleInput" type="text" placeholder="የማስታወቂያ ርዕስ..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
-    <textarea id="adDescInput" rows="3" placeholder="ዝርዝር መልዕክት እና ስልክ..." style="width:95%; padding:8px; margin-bottom:8px;"></textarea><br/>
+    <input id="adTitleInput" type="text" placeholder="የማስታወቂያ ርዕስ (ምሳሌ፦ የምርት ስም)..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
+    <textarea id="adDescInput" rows="3" placeholder="ዝርዝር መልዕክት፣ ዋጋ እና ስልክ ቁጥር..." style="width:95%; padding:8px; margin-bottom:8px;"></textarea><br/>
+    <label for="adImageInput" style="display:block; margin-bottom:4px; font-weight:bold;">🖼️ የምርት ፎቶ ይምረጡ (አማራጭ)፦</label>
+    <input id="adImageInput" type="file" accept="image/*" onchange="previewAdImage(event)" style="margin-bottom:8px;" /><br/>
+    <div id="adImagePreview" style="margin-bottom:8px;"></div>
     <button type="button" onclick="submitAdToChat()">🚀 ማስታወቂያውን አውጣ</button>
     <button type="button" onclick="closeAdBox()">✕ ዝጋ</button>
   </div>
@@ -81,6 +84,7 @@ let sendBtn = document.getElementById("send");
 let micBtn = document.getElementById("mic");
 let chat = document.getElementById("chat");
 let currentLang = "am-ET";
+let selectedAdImageData = "";
 
 function toggleLanguage() {
   currentLang = (currentLang === "am-ET") ? "en-US" : "am-ET";
@@ -192,6 +196,22 @@ function openAppPage(page) {
   }
 }
 
+function previewAdImage(event) {
+  const file = event.target.files[0];
+  const preview = document.getElementById("adImagePreview");
+  if (!file) {
+    selectedAdImageData = "";
+    preview.innerHTML = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    selectedAdImageData = e.target.result;
+    preview.innerHTML = '<img src="' + selectedAdImageData + '" alt="Preview" style="max-width:160px; max-height:140px; border-radius:6px; border:1px solid #ccc;" />';
+  };
+  reader.readAsDataURL(file);
+}
+
 function submitAdToChat() {
   const title = document.getElementById("adTitleInput").value.trim();
   const desc = document.getElementById("adDescInput").value.trim();
@@ -199,9 +219,40 @@ function submitAdToChat() {
     alert("እባክዎ የማስታወቂያውን ርዕስ እና ዝርዝር ያስገቡ።");
     return;
   }
+
+  const card = document.createElement("div");
+  card.style.border = "1px solid #16a34a";
+  card.style.padding = "10px";
+  card.style.margin = "8px 0";
+  card.style.borderRadius = "8px";
+  card.style.background = "#ffffff";
+
+  const textP = document.createElement("p");
+  textP.style.margin = "0 0 6px 0";
+  textP.innerText = "📢 [ማስታወቂያ] " + title + " — " + desc;
+  card.appendChild(textP);
+
+  if (selectedAdImageData) {
+    const img = document.createElement("img");
+    img.src = selectedAdImageData;
+    img.style.maxWidth = "220px";
+    img.style.maxHeight = "200px";
+    img.style.borderRadius = "6px";
+    img.style.display = "block";
+    card.appendChild(img);
+  }
+
+  chat.appendChild(card);
+
+  // ፎርሙን ለቀጣይ ማስታወቂያ ባዶ ያደርጋል
+  document.getElementById("adTitleInput").value = "";
+  document.getElementById("adDescInput").value = "";
+  document.getElementById("adImageInput").value = "";
+  document.getElementById("adImagePreview").innerHTML = "";
+  selectedAdImageData = "";
+
   closeAdBox();
-  addMessage("📢 [ማስታወቂያ] " + title + " — " + desc);
-  speak("ማስታወቂያዎ ተለጥፏል");
+  speak("ማስታወቂያዎ ከፎቶ ጋር ተለጥፏል");
 }
 
 if ("serviceWorker" in navigator) {
