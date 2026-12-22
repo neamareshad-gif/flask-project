@@ -1,8 +1,113 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚀 Smart AI Dashboard V6</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #0f172a; }
+    h2 { margin-top: 0; font-size: 20px; }
+    #tools, #appMoreMenu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #0f172a; font-size: 14px; cursor: pointer; }
+    button:active { background: #e2e8f0; }
+    #settingsPanel { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .chat-controls { display: flex; gap: 6px; margin-bottom: 12px; }
+    #input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+    #chat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    #chat > div { background: #ffffff; padding: 10px 12px; border-radius: 8px; border: 1px solid #e2e8f0; word-break: break-word; }
+  </style>
+</head>
+<body>
 
+<h2>🚀 Smart AI Dashboard V6</h2>
 
-<!DOCTYPE html> <html lang="am"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>🚀 Smart AI Dashboard V6</title> <link rel="manifest" href="/static/manifest.json" /> <style>
+<div id="tools">
+  <button type="button" onclick="window.scrollTo(0,0)">🏠 Home</button>
+  <button type="button" onclick="document.getElementById('input').focus()">💬 Chat</button>
+  <button type="button" onclick="document.getElementById('mic').click()">🎤 Voice Input</button>
+  <button type="button" onclick="readAloud()">📖 Read Aloud</button>
+  <button type="button" id="langBtn" onclick="toggleLanguage()">🌐 Language (አማርኛ)</button>
+  <button type="button" onclick="document.getElementById('imagePicker').click()">🖼️ Image</button>
+  <button type="button" onclick="toggleSettings()">⚙️ Settings</button>
+</div>
 
-   reader.readAsDataURL(file);
+<div id="settingsPanel" hidden>
+  <p style="margin-top:0;"><strong>⚙️ Aba Mela Settings</strong></p>
+  <label for="readText">Text to read aloud:</label>
+  <input id="readText" placeholder="Type text to read..." style="padding:6px; border:1px solid #ccc; border-radius:6px;" />
+  <input id="imagePicker" type="file" accept="image/*" hidden />
+  <div id="imagePreview" style="margin-top:10px;"></div>
+</div>
+
+<div class="chat-controls">
+  <input id="input" placeholder="Type or speak..." />
+  <button type="button" id="send">Send</button>
+  <button type="button" id="mic">🎤</button>
+</div>
+
+<div id="chat"></div>
+
+<div id="appMore">
+  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu" style="background:#0f172a; color:#ffffff; font-weight:bold;">
+    ☰ App More
+  </button>
+
+  <div id="appMoreMenu" hidden style="margin-top:10px;">
+    <button type="button" onclick="openAppPage('advertising')">📢 Advertising</button>
+    <button type="button" onclick="openAppPage('search')">🔎 Search</button>
+    <button type="button" onclick="openAppPage('social')">📣 Social Media Broadcast</button>
+    <button type="button" onclick="openAppPage('tutorial')">📚 Tutorial</button>
+    <button type="button" onclick="openAppPage('commodities')">🛒 Commodities</button>
+    <button type="button" onclick="openAppPage('network')">📡 Telecommunications &amp; Network</button>
+    <button type="button" onclick="openAppPage('coding')">💻 Coding Guideline</button>
+    <button type="button" onclick="openAppPage('location')">📍 Location &amp; Mapping</button>
+    <button type="button" onclick="openAppPage('email')">✉️ Email Address</button>
+    <button type="button" onclick="openAppPage('users')">👥 Customers / Users</button>
+    <button type="button" onclick="openAppPage('login')">🔐 Login</button>
+    <button type="button" onclick="openAppPage('register')">📝 Register</button>
+    <button type="button" onclick="openAppPage('logout')">🚪 Logout</button>
+    <button type="button" onclick="closeAppMore()">↩️ Back</button>
+  </div>
+</div>
+
+<div id="appServiceModal" hidden style="position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; display:none; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#ffffff; color:#111111; width:100%; max-width:480px; border-radius:12px; padding:20px; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e7eb; padding-bottom:10px; margin-bottom:14px;">
+      <h3 id="serviceModalTitle" style="margin:0; font-size:18px;">Service</h3>
+      <button type="button" onclick="closeServiceModal()" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:6px 12px;">✕ ዝጋ</button>
+    </div>
+    <div id="serviceModalBody" style="font-size:15px; line-height:1.5;"></div>
+  </div>
+</div>
+
+<script>
+const input = document.getElementById("input");
+const sendBtn = document.getElementById("send");
+const micBtn = document.getElementById("mic");
+const chat = document.getElementById("chat");
+const imagePicker = document.getElementById("imagePicker");
+const imagePreview = document.getElementById("imagePreview");
+let currentLang = "am-ET";
+
+function toggleLanguage() {
+  const langBtn = document.getElementById("langBtn");
+  currentLang = (currentLang === "am-ET") ? "en-US" : "am-ET";
+  if (langBtn) langBtn.innerText = currentLang === "am-ET" ? "🌐 Language (አማርኛ)" : "🌐 Language (English)";
+}
+
+if (imagePicker) {
+  imagePicker.addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const panel = document.getElementById("settingsPanel");
+      if (panel) panel.hidden = false;
+      if (imagePreview) imagePreview.innerHTML = '<img src="' + e.target.result + '" alt="Selected" style="max-width:100%; max-height:180px; border-radius:8px;" />';
+      addMessage("🖼️ ፎቶ ተመርጧል፦ " + file.name);
+    };
+    reader.readAsDataURL(file);
   });
 }
 
@@ -117,10 +222,9 @@ function openAppPage(page) {
     search: "🔎 Search / ፍለጋ",
     social: "📣 Social Media Broadcast",
     tutorial: "📚 Tutorial / መመሪያ",
-
+    commodities: "🛒 Commodities / ሸቀጦች",
+    network: "📡 Telecommunications & Network",
 Use code with caution.
-commodities: "🛒 Commodities / ሸቀጦች",
-network: "📡 Telecommunications & Network",
 coding: "💻 Coding Guideline",
 location: "📍 Location & Mapping",
 email: "✉️ Email Address",
@@ -148,4 +252,3 @@ navigator.serviceWorker.register("/static/service-worker.js").catch(() => {});
 </script>
 </body>
 </html>
-
