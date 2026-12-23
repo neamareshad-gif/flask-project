@@ -154,7 +154,8 @@ function closeAppMore() {
   button.setAttribute("aria-expanded", "false");
 }
 
-function closeAdBox() { document.getElementById("adBox").hidden = true; }
+function closeAdBox() { document.getElementById("adBox").hidden = true; 
+}
 
 function openAppPage(page) {
   closeAppMore();
@@ -163,11 +164,106 @@ function openAppPage(page) {
   const adFormArea = document.getElementById("adFormArea");
   const otherArea = document.getElementById("otherServiceArea");
   const otherText = document.getElementById("otherServiceText");
+  const chatInput = document.getElementById("user-input") || document.getElementById("chat-input") || document.querySelector("textarea, input[type='text']");
+
   adBox.hidden = false;
+
   if (page === "advertising") {
     adTitle.innerText = "📢 Advertising / ማስታወቂያ";
     adFormArea.hidden = false;
     otherArea.hidden = true;
+  } else if (page === "commodities") {
+    adTitle.innerText = "🛒 Commodities / የገበያ ዋጋ";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "የዕለቱ የገበያ ዋጋ መጠየቂያ ተዘጋጅቷል። ከታች Send ይጫኑ።";
+    if (chatInput) {
+      chatInput.value = "የዛሬው የገበያ ዋጋ እና ዋና ዋና ሸቀጦች (Commodities) ዝርዝር ስንት ነው?";
+      chatInput.focus();
+    }
+  } else if (page === "location") {
+    adTitle.innerText = "📍 Location & Mapping / አካባቢ";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "አካባቢዎን (GPS) በመፈለግ ላይ ነው...";
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lon = pos.coords.longitude.toFixed(5);
+          otherText.innerText = `መገኛዎ ተገኝቷል፦ Latitude ${lat}, Longitude ${lon}`;
+          if (chatInput) {
+            chatInput.value = `ያለሁበት ቦታ (Location): Latitude ${lat}, Longitude ${lon} ነው። በዚህ አካባቢ ያሉ አገልግሎቶችን ንገረኝ።`;
+            chatInput.focus();
+          }
+        },
+        () => {
+          otherText.innerText = "⚠️ አካባቢዎን ማግኘት አልተቻለም። እባክዎ የስልክዎን Location (GPS) ያብሩ።";
+        }
+      );
+    } else {
+      otherText.innerText = "⚠️ ይህ መሣሪያ GPS አይደግፍም።";
+    }
+  } else if (page === "search") {
+    adTitle.innerText = "🔎 Search / ፍለጋ";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "የሚፈልጉትን ርዕስ ከታች ባለው መጻፊያ ሳጥን ውስጥ ይጻፉ።";
+    if (chatInput) {
+      chatInput.placeholder = "የሚፈልጉትን እዚህ ይጻፉ...";
+      chatInput.focus();
+    }
+  } else if (page === "network") {
+    adTitle.innerText = "📡 Telecommunications & Network";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "ስለ ቴሌኮም እና ኔትወርክ አገልግሎቶች መጠየቂያ ተዘጋጅቷል።";
+    if (chatInput) {
+      chatInput.value = "ስለ ቴሌኮሙኒኬሽን፣ ኢንተርኔት እና ኔትወርክ ቴክኖሎጂ መረጃ ስጠኝ።";
+      chatInput.focus();
+    }
+  } else if (page === "coding") {
+    adTitle.innerText = "💻 Coding Guideline / የኮዲንግ መመሪያ";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "የፕሮግራሚንግ እና ኮዲንግ ረዳት ተከፍቷል።";
+    if (chatInput) {
+      chatInput.value = "በኮዲንግ እና ሶፍትዌር ግንባታ ላይ እርዳታ እፈልጋለሁ።";
+      chatInput.focus();
+    }
+  } else if (page === "tutorial") {
+    adTitle.innerText = "📚 Tutorial / አጠቃቀም መመሪያ";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "የAbaMelaAI አጠቃቀም መመሪያ ተከፍቷል።";
+    if (chatInput) {
+      chatInput.value = "የAbaMelaAI አፕሊኬሽን ዋና ዋና አገልግሎቶችን እና አጠቃቀሙን አስረዳኝ።";
+      chatInput.focus();
+    }
+  } else if (page === "social") {
+    adTitle.innerText = "📣 Social Media Broadcast";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "ለማህበራዊ ሚዲያ የሚሆን መልዕክት ማዘጋጃ ተከፍቷል።";
+    if (chatInput) {
+      chatInput.value = "ለማህበራዊ ሚዲያ (Facebook, Telegram, TikTok) የሚሆን ማራኪ ማስታወቂያ ጽሑፍ አዘጋጅልኝ።";
+      chatInput.focus();
+    }
+  } else if (page === "email") {
+    adTitle.innerText = "✉️ Email Address / ኢሜይል";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "የድርጅቱ ኦፊሴላዊ ኢሜይል አድራሻ እና የመልዕክት መላኪያ ክፍል።";
+  } else if (page === "users") {
+    adTitle.innerText = "👥 Customers / Users";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "የተመዘገቡ ደንበኞች እና ተጠቃሚዎች መቆጣጠሪያ ክፍል።";
+  } else if (page === "login" || page === "register" || page === "logout") {
+    adTitle.innerText = "🔐 Account / " + page.toUpperCase();
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "የተጠቃሚ መግቢያ እና ምዝገባ (" + page + ") ክፍል በዝግጅት ላይ ነው።";
   } else {
     adTitle.innerText = "📌 " + page.toUpperCase();
     adFormArea.hidden = true;
