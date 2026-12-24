@@ -157,6 +157,21 @@ function closeAppMore() {
 function closeAdBox() { document.getElementById("adBox").hidden = true; 
 }
 
+function triggerQuickAction(promptText) {
+  const chatInput = document.getElementById("user-input") || document.getElementById("chat-input") || document.querySelector("textarea, input[type='text']");
+  const sendBtn = document.getElementById("send-btn") || document.querySelector("button[type='submit']");
+  
+  if (chatInput) {
+    chatInput.value = promptText;
+    chatInput.focus();
+  }
+  // ሳጥኑን ዘግቶ ወዲያውኑ ወደ AI ይልካል
+  document.getElementById("adBox").hidden = true;
+  if (sendBtn) {
+    sendBtn.click();
+  }
+}
+
 function openAppPage(page) {
   closeAppMore();
   const adBox = document.getElementById("adBox");
