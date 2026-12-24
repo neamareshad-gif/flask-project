@@ -203,7 +203,7 @@ def ai():
         return jsonify({"response": "ሰላም ነው 😊"})
 
     elif text == "ai" or "what is ai" in text or "ai ምንድን ነው" in text:
-        return jsonify({"response": "AI means Artificial Intelligence 🤖 (ሰው ሠራሽ አስተውሎት ማለት ነው)።"}) "AI means Artificial Intelligence 🤖"})
+        return jsonify({"response": 
     elif "ማነህ" in text or "አንተ ማነህ" in text:
         return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
     elif "what time is it" in text or "time" in text:
@@ -241,12 +241,15 @@ def ai():
     elif "telegram" in text or "facebook" in text or "tiktok" in text or "ማስታወቂያ" in text:
         return jsonify({"response": "📣 የማህበራዊ ሚዲያ ማስታወቂያ ናሙና፦ ልዩ ቅናሽ! ጥራት ያላቸውን ምርቶች በተመጣጣኝ ዋጋ ከእኛ ዘንድ ያግኙ። ዛሬውኑ ይዘዙን!"})
     
+           
     elif "ምስል" in text or ".jpg" in text or ".png" in text:
         return jsonify({"response": "🖼️ ምስልዎ በተሳካ ሁኔታ ደርሶኛል! ምስሉን በማስታወቂያ ላይ መለጠፍ ወይም ስለ ምርቱ መግለጫ ማዘጋጀት ይችላሉ።"})
+    
                     
     elif "አጠቃቀም" in text or "ዋና ዋና አገልግሎቶች" in text:
         return jsonify({"response": "📚 የAbaMelaAI ዋና ዋና አገልግሎቶች፦ በድምፅና በጽሑፍ መወያየት፣ የዕለቱን የገበያ ዋጋ መከታተል፣ GPS አካባቢ መፈለግ፣ የኮዲንግ እርዳታ ማግኘት እና ማስታወቂያ መለጠፍ ናቸው።"})
-
+     
+    
     elif "ደህንነት" in text or "መለያ" in text:
         return jsonify({"response": "🔐 የመለያ (Account) ደህንነት፦ የይለፍ ቃልዎን (Password) በሚስጥር በመያዝ እና በተረጋገጠ መሣሪያ ብቻ በመግባት መረጃዎን መጠበቅ ይችላሉ።"})
 
