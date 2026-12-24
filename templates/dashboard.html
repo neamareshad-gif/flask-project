@@ -158,19 +158,66 @@ function closeAdBox() { document.getElementById("adBox").hidden = true;
 }
 
 function triggerQuickAction(promptText) {
-  const chatInput = document.getElementById("user-input") || document.getElementById("chat-input") || document.querySelector("textarea, input[type='text']");
-  const sendBtn = document.getElementById("send-btn") || document.querySelector("button[type='submit']");
+  const chatInput = document.getElementById("input");
+  const sendBtn = document.getElementById("send");
+  
+  // የApp More ሳጥንን ዘግቶ ወደ ውይይቱ ይመልሳል
+  document.getElementById("adBox").hidden = true;
   
   if (chatInput) {
     chatInput.value = promptText;
     chatInput.focus();
   }
-  // ሳጥኑን ዘግቶ ወዲያውኑ ወደ AI ይልካል
-  document.getElementById("adBox").hidden = true;
+  
   if (sendBtn) {
     sendBtn.click();
   }
 }
+
+// 🖼️ Image ቁልፍ ተነክቶ ፎቶ ሲመረጥ የሚሰራ ኮድ
+document.addEventListener("DOMContentLoaded", () => {
+  const imagePicker = document.getElementById("imagePicker");
+  const imagePreview = document.getElementById("imagePreview");
+  const chatBox = document.getElementById("chat");
+  const chatInput = document.getElementById("input");
+  const sendBtn = document.getElementById("send");
+
+  if (imagePicker) {
+    imagePicker.addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgDataUrl = e.target.result;
+
+        // 1. የተመረጠውን ፎቶ በውይይቱ (Chat) ውስጥ ያሳያል
+        if (chatBox) {
+          const imgMsg = document.createElement("div");
+          imgMsg.style.margin = "10px 0";
+          imgMsg.innerHTML = `
+            <p><strong>🖼️ የተመረጠ ምስል (${file.name})፦</strong></p>
+            <img src="${imgDataUrl}" style="max-width: 220px; border-radius: 8px; border: 1px solid #ccc;" />
+          `;
+          chatBox.appendChild(imgMsg);
+        }
+
+        // 2. በ Settings ውስጥ ባለው Preview ላይም ያሳያል
+        if (imagePreview) {
+          imagePreview.innerHTML = `<img src="${imgDataUrl}" style="max-width: 120px; margin-top: 5px;" />`;
+        }
+
+        // 3. ስለ ፎቶው መረጃ ወደ AI እንዲጠይቅ በመጻፊያው ሳጥን ውስጥ ያስገባል
+        if (chatInput) {
+          chatInput.value = `ይህንን ምስል (${file.name}) አይተህ ዝርዝር መረጃ እና ማብራሪያ ስጠኝ።`;
+          chatInput.focus();
+          if (sendBtn) sendBtn.click();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+});
 
 function openAppPage(page) {
   closeAppMore();
