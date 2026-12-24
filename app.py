@@ -240,9 +240,15 @@ def ai():
 
     elif "telegram" in text or "facebook" in text or "tiktok" in text or "ማስታወቂያ" in text:
         return jsonify({"response": "📣 የማህበራዊ ሚዲያ ማስታወቂያ ናሙና፦ ልዩ ቅናሽ! ጥራት ያላቸውን ምርቶች በተመጣጣኝ ዋጋ ከእኛ ዘንድ ያግኙ። ዛሬውኑ ይዘዙን!"})
-
+    
     elif "ምስል" in text or ".jpg" in text or ".png" in text:
         return jsonify({"response": "🖼️ ምስልዎ በተሳካ ሁኔታ ደርሶኛል! ምስሉን በማስታወቂያ ላይ መለጠፍ ወይም ስለ ምርቱ መግለጫ ማዘጋጀት ይችላሉ።"})
+                    
+    elif "አጠቃቀም" in text or "ዋና ዋና አገልግሎቶች" in text:
+        return jsonify({"response": "📚 የAbaMelaAI ዋና ዋና አገልግሎቶች፦ በድምፅና በጽሑፍ መወያየት፣ የዕለቱን የገበያ ዋጋ መከታተል፣ GPS አካባቢ መፈለግ፣ የኮዲንግ እርዳታ ማግኘት እና ማስታወቂያ መለጠፍ ናቸው።"})
+
+    elif "ደህንነት" in text or "መለያ" in text:
+        return jsonify({"response": "🔐 የመለያ (Account) ደህንነት፦ የይለፍ ቃልዎን (Password) በሚስጥር በመያዝ እና በተረጋገጠ መሣሪያ ብቻ በመግባት መረጃዎን መጠበቅ ይችላሉ።"})
 
     # 2. በዲክሽነሪ ውስጥ ካለ ይመልሳል
     if text in responses:
