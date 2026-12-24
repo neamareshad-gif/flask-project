@@ -221,66 +221,126 @@ function openAppPage(page) {
     } else {
       otherText.innerText = "⚠️ ይህ መሣሪያ GPS አይደግፍም።";
     }
+
   } else if (page === "search") {
-    adTitle.innerText = "🔎 Search / ፍለጋ";
+    adTitle.innerText = "🔎 Search / ፈጣን ፍለጋ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "የሚፈልጉትን ርዕስ ከታች ባለው መጻፊያ ሳጥን ውስጥ ይጻፉ።";
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>🔍 የመረጃ እና የገበያ ፍለጋ ማዕከል፦</strong></p>
+        <p>በአባ መላ AI ውስጥ ማንኛውንም የገበያ ዋጋ፣ የንግድ መረጃ፣ ቴክኖሎጂ ወይም አጠቃላይ እውቀት በፍጥነት መፈለግ ይችላሉ።</p>
+        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>የሚፈልጉትን ቃል ከታች ባለው መጻፊያ ሳጥን ውስጥ ጽፈው Send ይጫኑ።</em></p>
+      </div>
+    `;
     if (chatInput) {
-      chatInput.placeholder = "የሚፈልጉትን እዚህ ይጻፉ...";
+      chatInput.placeholder = "የሚፈልጉትን ርዕስ እዚህ ይጻፉ...";
       chatInput.focus();
     }
   } else if (page === "network") {
     adTitle.innerText = "📡 Telecommunications & Network";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "ስለ ቴሌኮም እና ኔትወርክ አገልግሎቶች መጠየቂያ ተዘጋጅቷል።";
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>🌐 የቴሌኮም፣ ኢንተርኔት እና ኔትወርክ አገልግሎቶች፦</strong></p>
+        <ul style="padding-right: 18px;">
+          <li>📶 <strong>የሞባይል ዳታ እና ዋይፋይ (Wi-Fi)፦</strong> የፍጥነት ማሻሻያ እና የአጠቃቀም ምክሮች</li>
+          <li>☁️ <strong>ክላውድ እና ሰርቨር (Cloud & Hosting)፦</strong> የድረ-ገጽ እና የአፕሊኬሽን ትስስር</li>
+          <li>🔒 <strong>የኔትወርክ ደህንነት (Cyber Security)፦</strong> መረጃን የመጠበቅ ዘዴዎች</li>
+        </ul>
+        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>ስለ ኔትወርክ ወይም ቴሌኮም ጥያቄ ካለዎት ከታች Send ይጫኑ።</em></p>
+      </div>
+    `;
     if (chatInput) {
-      chatInput.value = "ስለ ቴሌኮሙኒኬሽን፣ ኢንተርኔት እና ኔትወርክ ቴክኖሎጂ መረጃ ስጠኝ።";
+      chatInput.value = "ስለ ቴሌኮሙኒኬሽን፣ ኢንተርኔት እና ኔትወርክ ቴክኖሎጂ ዝርዝር መረጃ ስጠኝ።";
       chatInput.focus();
     }
   } else if (page === "coding") {
     adTitle.innerText = "💻 Coding Guideline / የኮዲንግ መመሪያ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "የፕሮግራሚንግ እና ኮዲንግ ረዳት ተከፍቷል።";
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>👨‍💻 የሶፍትዌር ግንባታ እና ፕሮግራሚንግ ረዳት፦</strong></p>
+        <ul style="padding-right: 18px;">
+          <li>🐍 <strong>Python & Flask / Backend፦</strong> የሰርቨር እና AI ኮድ ግንባታ</li>
+          <li>🌐 <strong>HTML, CSS & JavaScript፦</strong> የድረ-ገጽ እና PWA ዲዛይን</li>
+          <li>📱 <strong>Android (APK)፦</strong> የሞባይል አፕሊኬሽን ማስተካከያ</li>
+        </ul>
+        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>የኮድ ስህተት ለማረም ወይም አዲስ ኮድ ለማጻፍ ከታች Send ይጫኑ።</em></p>
+      </div>
+    `;
     if (chatInput) {
-      chatInput.value = "በኮዲንግ እና ሶፍትዌር ግንባታ ላይ እርዳታ እፈልጋለሁ።";
+      chatInput.value = "በኮዲንግ እና ሶፍትዌር ግንባታ ላይ የባለሙያ እርዳታ እፈልጋለሁ።";
       chatInput.focus();
     }
   } else if (page === "tutorial") {
-    adTitle.innerText = "📚 Tutorial / አጠቃቀም መመሪያ";
+    adTitle.innerText = "📚 Tutorial / የአባ መላ AI አጠቃቀም መመሪያ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "የAbaMelaAI አጠቃቀም መመሪያ ተከፍቷል።";
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>📖 የAbaMelaAI ዋና ዋና አገልግሎቶች አጠቃቀም፦</strong></p>
+        <ol style="padding-right: 18px;">
+          <li>💬 <strong>ውይይት (Chat)፦</strong> ማንኛውንም ጥያቄ በአማርኛ ወይም በእንግሊዝኛ ጽፈው መልስ ያግኙ።</li>
+          <li>🎤 <strong>በድምፅ መጠየቅ (Voice Input)፦</strong> የማይክሮፎን ምልክቱን በመንካት በድምፅዎ ይናገሩ።</li>
+          <li>📢 <strong>ማስታወቂያ (Advertising)፦</strong> ምርትና አገልግሎትዎን በቀጥታ ይመዝግቡ።</li>
+          <li>🛒 <strong>የገበያ ዋጋ (Commodities)፦</strong> የዕለቱን የሸቀጦች እና የምርት ዋጋ ይከታተሉ።</li>
+        </ol>
+      </div>
+    `;
     if (chatInput) {
-      chatInput.value = "የAbaMelaAI አፕሊኬሽን ዋና ዋና አገልግሎቶችን እና አጠቃቀሙን አስረዳኝ።";
+      chatInput.value = "የAbaMelaAI አፕሊኬሽን ሁሉንም አገልግሎቶች በዝርዝር አስረዳኝ።";
       chatInput.focus();
     }
   } else if (page === "social") {
-    adTitle.innerText = "📣 Social Media Broadcast";
+    adTitle.innerText = "📣 Social Media Broadcast / ማህበራዊ ሚዲያ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "ለማህበራዊ ሚዲያ የሚሆን መልዕክት ማዘጋጃ ተከፍቷል።";
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>📲 የማህበራዊ ሚዲያ ስርጭት እና ማስታወቂያ ማዘጋጃ፦</strong></p>
+        <p>ለንግድዎ ወይም ለምርትዎ በ <strong>Telegram, Facebook, TikTok</strong> እና <strong>YouTube</strong> የሚሰራጩ ማራኪ የማስታወቂያ ጽሑፎችን በሰከንዶች ውስጥ ያዘጋጁ።</p>
+        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>ዝግጁ የማስታወቂያ ጽሑፍ እንዲጻፍልዎ ከታች Send ይጫኑ።</em></p>
+      </div>
+    `;
     if (chatInput) {
-      chatInput.value = "ለማህበራዊ ሚዲያ (Facebook, Telegram, TikTok) የሚሆን ማራኪ ማስታወቂያ ጽሑፍ አዘጋጅልኝ።";
+      chatInput.value = "ለማህበራዊ ሚዲያ (Facebook, Telegram, TikTok) የሚሆን ማራኪ የንግድ ማስታወቂያ ጽሑፍ አዘጋጅልኝ።";
       chatInput.focus();
     }
   } else if (page === "email") {
-    adTitle.innerText = "✉️ Email Address / ኢሜይል";
+    adTitle.innerText = "✉️ Email Address / ኦፊሴላዊ ኢሜይል";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "የድርጅቱ ኦፊሴላዊ ኢሜይል አድራሻ እና የመልዕክት መላኪያ ክፍል።";
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>📬 የድርጅቱ የመገናኛ አድራሻዎች፦</strong></p>
+        <p>ለንግድ ትስስር፣ ለማስታወቂያ አገልግሎት እና ለደንበኞች ድጋፍ በቀጥታ መልዕክት መላክ ይችላሉ።</p>
+        <p>🌐 <strong>ድርጅት፦</strong> RAB-AI US LLC / AbaMelaAI</p>
+        <p>📍 <strong>አካባቢ፦</strong> ወልቂጤ፣ ኢትዮጵያ / USA</p>
+      </div>
+    `;
   } else if (page === "users") {
-    adTitle.innerText = "👥 Customers / Users";
+    adTitle.innerText = "👥 Customers / Users (ደንበኞች)";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "የተመዘገቡ ደንበኞች እና ተጠቃሚዎች መቆጣጠሪያ ክፍል።";
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>🤝 የአባ መላ AI ደንበኞች እና ነጋዴዎች ማህበረሰብ፦</strong></p>
+        <p>በየዕለቱ የገበያ ዋጋ የሚከታተሉ ገዢዎች፣ አምራቾች እና አገልግሎት ሰጪዎች የሚገናኙበት የዲጂታል መድረክ ነው።</p>
+      </div>
+    `;
   } else if (page === "login" || page === "register" || page === "logout") {
     adTitle.innerText = "🔐 Account / " + page.toUpperCase();
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "የተጠቃሚ መግቢያ እና ምዝገባ (" + page + ") ክፍል በዝግጅት ላይ ነው።";
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>👤 የተጠቃሚ መለያ (Account Management)፦</strong></p>
+        <p>የ <strong>${page.toUpperCase()}</strong> አገልግሎት ተመርጧል። የግል መረጃዎን እና ማስታወቂያዎችዎን ለማስተዳደር የተጠቃሚ መለያዎን ይጠቀሙ።</p>
+      </div>
+    `;
   } else {
     adTitle.innerText = "📌 " + page.toUpperCase();
     adFormArea.hidden = true;
