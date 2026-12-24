@@ -245,11 +245,15 @@ def ai():
            
     elif "ምስል" in text or ".jpg" in text or ".png" in text:
         return jsonify({"response": "🖼️ ምስልዎ በተሳካ ሁኔታ ደርሶኛል! ምስሉን በማስታወቂያ ላይ መለጠፍ ወይም ስለ ምርቱ መግለጫ ማዘጋጀት ይችላሉ።"})
-    
-                    
+                       
     elif "አጠቃቀም" in text or "ዋና ዋና አገልግሎቶች" in text:
         return jsonify({"response": "📚 የAbaMelaAI ዋና ዋና አገልግሎቶች፦ በድምፅና በጽሑፍ መወያየት፣ የዕለቱን የገበያ ዋጋ መከታተል፣ GPS አካባቢ መፈለግ፣ የኮዲንግ እርዳታ ማግኘት እና ማስታወቂያ መለጠፍ ናቸው።"})
-     
+         
+    elif "ማስታወቂያ መለጠፍ" in text:
+        return jsonify({"response": "📢 ማስታወቂያ ለመለጠፍ፦ '☰ App More' የሚለውን ነክተው '📢 Advertising' ይምረጡ፤ ከዚያ የምርትዎን ርዕስ፣ መግለጫ እና ፎቶ አስገብተው ያስቀምጡ።"})
+
+    elif "የድምፅ መቀበያ" in text or "voice input" in text:
+        return jsonify({"response": "🎤 የድምፅ መቀበያ (Voice Input) ለመጠቀም፦ ከመጻፊያው ሳጥን ጎን ያለውን የማይክሮፎን ምልክት (🎤) ነክተው በአማርኛ ወይም በእንግሊዝኛ ይናገሩ፤ ወዲያውኑ ወደ ጽሑፍ ይቀይረዋል።"})     
     
     elif "ደህንነት" in text or "መለያ" in text:
         return jsonify({"response": "🔐 የመለያ (Account) ደህንነት፦ የይለፍ ቃልዎን (Password) በሚስጥር በመያዝ እና በተረጋገጠ መሣሪያ ብቻ በመግባት መረጃዎን መጠበቅ ይችላሉ።"})
