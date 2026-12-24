@@ -172,15 +172,32 @@ function openAppPage(page) {
     adTitle.innerText = "📢 Advertising / ማስታወቂያ";
     adFormArea.hidden = false;
     otherArea.hidden = true;
+  
   } else if (page === "commodities") {
-    adTitle.innerText = "🛒 Commodities / የገበያ ዋጋ";
+    adTitle.innerText = "🛒 Commodities / የገበያ ዋጋ መግለጫ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    otherText.innerText = "የዕለቱ የገበያ ዋጋ መጠየቂያ ተዘጋጅቷል። ከታች Send ይጫኑ።";
+    
+    const today = new Date().toLocaleDateString('am-ET');
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <p><strong>[ማስታወቂያ (${today})] የገበያ ዋጋ መግለጫ፦</strong></p>
+        <p>የእያንዳንዱ የምርት ሽያጭ የቁርጥ ዋጋ ከሽያጭ ማዕከል በየሰዓቱ ለሁሉም ገበያተኛ ባለበት ሆኖ "የዕለቱ ዋጋ ዝርዝር" ተብሎ ስለሚነበብ ባላችሁበት ለምትፈልጉት መረጃ እንድትሰሙ ተጋብዛችኋል።</p>
+        <hr style="margin: 10px 0;">
+        <p><strong>📊 ዋና ዋና የገበያ ትስስር ዘርፎች፦</strong></p>
+        <ul style="padding-right: 18px;">
+          <li>🌾 <strong>የግብርና ምርቶች፦</strong> ጤፍ፣ ስንዴ፣ በቆሎ፣ ቡና</li>
+          <li>🏗️ <strong>የግንባታ ዕቃዎች፦</strong> ሲሚንቶ፣ ብረት</li>
+          <li>🛢️ <strong>መሠረታዊ ሸቀጦች፦</strong> ዘይት፣ ስኳር</li>
+        </ul>
+        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>የአንድን ምርት ዝርዝር ዋጋ ለመጠየቅ ከታች ባለው መጻፊያ ሳጥን ውስጥ የምርቱን ስም ጽፈው Send ይጫኑ።</em></p>
+      </div>
+    `;
     if (chatInput) {
-      chatInput.value = "የዛሬው የገበያ ዋጋ እና ዋና ዋና ሸቀጦች (Commodities) ዝርዝር ስንት ነው?";
+      chatInput.value = "የዛሬው የገበያ ዋጋ ዝርዝር እና የምርት ትስስር መረጃ ስጠኝ።";
       chatInput.focus();
     }
+
   } else if (page === "location") {
     adTitle.innerText = "📍 Location & Mapping / አካባቢ";
     adFormArea.hidden = true;
