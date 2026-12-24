@@ -201,10 +201,11 @@ def ai():
         return jsonify({"response": "Hi there 👋"})
     elif "ሰላም" in text:
         return jsonify({"response": "ሰላም ነው 😊"})
-
+    
     elif text == "ai" or "what is ai" in text or "ai ምንድን ነው" in text:
-        return jsonify({"response": 
+        return jsonify({"response": "AI means Artificial Intelligence 🤖 (ሰው ሠራሽ አስተውሎት ማለት ነው)።"})
     elif "ማነህ" in text or "አንተ ማነህ" in text:
+
         return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
     elif "what time is it" in text or "time" in text:
         current_time = datetime.now().strftime("%H:%M:%S")
