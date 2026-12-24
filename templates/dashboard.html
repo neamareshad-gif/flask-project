@@ -188,31 +188,23 @@ function openAppPage(page) {
     adFormArea.hidden = false;
     otherArea.hidden = true;
   
-  } else if (page === "commodities") {
+    } else if (page === "commodities") {
     adTitle.innerText = "🛒 Commodities / የገበያ ዋጋ መግለጫ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
-    
     const today = new Date().toLocaleDateString('am-ET');
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
         <p><strong>[ማስታወቂያ (${today})] የገበያ ዋጋ መግለጫ፦</strong></p>
-        <p>የእያንዳንዱ የምርት ሽያጭ የቁርጥ ዋጋ ከሽያጭ ማዕከል በየሰዓቱ ለሁሉም ገበያተኛ ባለበት ሆኖ "የዕለቱ ዋጋ ዝርዝር" ተብሎ ስለሚነበብ ባላችሁበት ለምትፈልጉት መረጃ እንድትሰሙ ተጋብዛችኋል።</p>
-        <hr style="margin: 10px 0;">
-        <p><strong>📊 ዋና ዋና የገበያ ትስስር ዘርፎች፦</strong></p>
-        <ul style="padding-right: 18px;">
-          <li>🌾 <strong>የግብርና ምርቶች፦</strong> ጤፍ፣ ስንዴ፣ በቆሎ፣ ቡና</li>
-          <li>🏗️ <strong>የግንባታ ዕቃዎች፦</strong> ሲሚንቶ፣ ብረት</li>
-          <li>🛢️ <strong>መሠረታዊ ሸቀጦች፦</strong> ዘይት፣ ስኳር</li>
-        </ul>
-        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>የአንድን ምርት ዝርዝር ዋጋ ለመጠየቅ ከታች ባለው መጻፊያ ሳጥን ውስጥ የምርቱን ስም ጽፈው Send ይጫኑ።</em></p>
+        <p>የምርት ዋጋ ለመጠየቅ ከታች ያሉትን ቁልፎች ይንኩ፦</p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" onclick="triggerQuickAction('የዛሬው የጤፍ፣ ስንዴ እና በቆሎ የገበያ ዋጋ ስንት ነው?')">🌾 የእህል ዋጋ</button>
+          <button type="button" onclick="triggerQuickAction('የዛሬው የቡና የገበያ ዋጋ ስንት ነው?')">☕ የቡና ዋጋ</button>
+          <button type="button" onclick="triggerQuickAction('የዛሬው የሲሚንቶ እና ብረት የገበያ ዋጋ ስንት ነው?')">🏗️ የግንባታ ዕቃዎች</button>
+          <button type="button" onclick="triggerQuickAction('የዛሬው የዘይት እና ስኳር የገበያ ዋጋ ስንት ነው?')">🛢️ የሸቀጦች ዋጋ</button>
+        </div>
       </div>
     `;
-    if (chatInput) {
-      chatInput.value = "የዛሬው የገበያ ዋጋ ዝርዝር እና የምርት ትስስር መረጃ ስጠኝ።";
-      chatInput.focus();
-    }
-
   } else if (page === "location") {
     adTitle.innerText = "📍 Location & Mapping / አካባቢ";
     adFormArea.hidden = true;
@@ -223,11 +215,10 @@ function openAppPage(page) {
         (pos) => {
           const lat = pos.coords.latitude.toFixed(5);
           const lon = pos.coords.longitude.toFixed(5);
-          otherText.innerText = `መገኛዎ ተገኝቷል፦ Latitude ${lat}, Longitude ${lon}`;
-          if (chatInput) {
-            chatInput.value = `ያለሁበት ቦታ (Location): Latitude ${lat}, Longitude ${lon} ነው። በዚህ አካባቢ ያሉ አገልግሎቶችን ንገረኝ።`;
-            chatInput.focus();
-          }
+          otherText.innerHTML = `
+            <p>መገኛዎ ተገኝቷል፦ <strong>Latitude ${lat}, Longitude ${lon}</strong></p>
+            <button type="button" style="margin-top: 8px;" onclick="triggerQuickAction('ያለሁበት ቦታ Latitude ${lat}, Longitude ${lon} ነው። በዚህ አካባቢ ያሉ አገልግሎቶችን ንገረኝ።')">📍 በዚህ አካባቢ ያሉ አገልግሎቶችን ፈልግ</button>
+          `;
         },
         () => {
           otherText.innerText = "⚠️ አካባቢዎን ማግኘት አልተቻለም። እባክዎ የስልክዎን Location (GPS) ያብሩ።";
@@ -236,104 +227,83 @@ function openAppPage(page) {
     } else {
       otherText.innerText = "⚠️ ይህ መሣሪያ GPS አይደግፍም።";
     }
-
   } else if (page === "search") {
     adTitle.innerText = "🔎 Search / ፈጣን ፍለጋ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
-        <p><strong>🔍 የመረጃ እና የገበያ ፍለጋ ማዕከል፦</strong></p>
-        <p>በአባ መላ AI ውስጥ ማንኛውንም የገበያ ዋጋ፣ የንግድ መረጃ፣ ቴክኖሎጂ ወይም አጠቃላይ እውቀት በፍጥነት መፈለግ ይችላሉ።</p>
-        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>የሚፈልጉትን ቃል ከታች ባለው መጻፊያ ሳጥን ውስጥ ጽፈው Send ይጫኑ።</em></p>
+        <p><strong>🔍 ፈጣን የመረጃ ፍለጋ፦</strong></p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" onclick="triggerQuickAction('የዛሬ ዋና ዋና የኢትዮጵያ እና የዓለም ዜናዎች ምንድን ናቸው?')">📰 የዛሬ ዜናዎች</button>
+          <button type="button" onclick="triggerQuickAction('የዛሬው የውጭ ምንዛሬ ተመን (ዶላር በብር) ስንት ነው?')">💱 የምንዛሬ ተመን</button>
+        </div>
       </div>
     `;
-    if (chatInput) {
-      chatInput.placeholder = "የሚፈልጉትን ርዕስ እዚህ ይጻፉ...";
-      chatInput.focus();
-    }
   } else if (page === "network") {
     adTitle.innerText = "📡 Telecommunications & Network";
     adFormArea.hidden = true;
     otherArea.hidden = false;
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
-        <p><strong>🌐 የቴሌኮም፣ ኢንተርኔት እና ኔትወርክ አገልግሎቶች፦</strong></p>
-        <ul style="padding-right: 18px;">
-          <li>📶 <strong>የሞባይል ዳታ እና ዋይፋይ (Wi-Fi)፦</strong> የፍጥነት ማሻሻያ እና የአጠቃቀም ምክሮች</li>
-          <li>☁️ <strong>ክላውድ እና ሰርቨር (Cloud & Hosting)፦</strong> የድረ-ገጽ እና የአፕሊኬሽን ትስስር</li>
-          <li>🔒 <strong>የኔትወርክ ደህንነት (Cyber Security)፦</strong> መረጃን የመጠበቅ ዘዴዎች</li>
-        </ul>
-        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>ስለ ኔትወርክ ወይም ቴሌኮም ጥያቄ ካለዎት ከታች Send ይጫኑ።</em></p>
+        <p><strong>🌐 የቴሌኮም እና ኔትወርክ አገልግሎት ይምረጡ፦</strong></p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" onclick="triggerQuickAction('የኢንተርኔት እና ዋይፋይ (Wi-Fi) ፍጥነት እንዴት ማሻሻል ይቻላል?')">📶 የዋይፋይ ፍጥነት ማሻሻያ</button>
+          <button type="button" onclick="triggerQuickAction('ስለ ክላውድ ሰርቨር (Cloud Hosting) እና Render አሠራር አስረዳኝ')">☁️ Cloud & Hosting</button>
+          <button type="button" onclick="triggerQuickAction('ስልኬን እና ኢንተርኔቴን ከጠላፊዎች እንዴት ልጠብቅ?')">🔒 የኔትወርክ ደህንነት</button>
+        </div>
       </div>
     `;
-    if (chatInput) {
-      chatInput.value = "ስለ ቴሌኮሙኒኬሽን፣ ኢንተርኔት እና ኔትወርክ ቴክኖሎጂ ዝርዝር መረጃ ስጠኝ።";
-      chatInput.focus();
-    }
   } else if (page === "coding") {
     adTitle.innerText = "💻 Coding Guideline / የኮዲንግ መመሪያ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
-        <p><strong>👨‍💻 የሶፍትዌር ግንባታ እና ፕሮግራሚንግ ረዳት፦</strong></p>
-        <ul style="padding-right: 18px;">
-          <li>🐍 <strong>Python & Flask / Backend፦</strong> የሰርቨር እና AI ኮድ ግንባታ</li>
-          <li>🌐 <strong>HTML, CSS & JavaScript፦</strong> የድረ-ገጽ እና PWA ዲዛይን</li>
-          <li>📱 <strong>Android (APK)፦</strong> የሞባይል አፕሊኬሽን ማስተካከያ</li>
-        </ul>
-        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>የኮድ ስህተት ለማረም ወይም አዲስ ኮድ ለማጻፍ ከታች Send ይጫኑ።</em></p>
+        <p><strong>👨‍💻 ፈጣን የኮዲንግ እርዳታ ይምረጡ፦</strong></p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" onclick="triggerQuickAction('Python እና Flask በመጠቀም API እንዴት እሰራለሁ?')">🐍 Python / Flask</button>
+          <button type="button" onclick="triggerQuickAction('HTML እና JavaScript ኮድ ስህተት አርምልኝ')">🌐 HTML / JS እርማት</button>
+          <button type="button" onclick="triggerQuickAction('Android WebView APK እንዴት አስተካክላለሁ?')">📱 Android APK</button>
+        </div>
       </div>
     `;
-    if (chatInput) {
-      chatInput.value = "በኮዲንግ እና ሶፍትዌር ግንባታ ላይ የባለሙያ እርዳታ እፈልጋለሁ።";
-      chatInput.focus();
-    }
   } else if (page === "tutorial") {
     adTitle.innerText = "📚 Tutorial / የአባ መላ AI አጠቃቀም መመሪያ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
-        <p><strong>📖 የAbaMelaAI ዋና ዋና አገልግሎቶች አጠቃቀም፦</strong></p>
-        <ol style="padding-right: 18px;">
-          <li>💬 <strong>ውይይት (Chat)፦</strong> ማንኛውንም ጥያቄ በአማርኛ ወይም በእንግሊዝኛ ጽፈው መልስ ያግኙ።</li>
-          <li>🎤 <strong>በድምፅ መጠየቅ (Voice Input)፦</strong> የማይክሮፎን ምልክቱን በመንካት በድምፅዎ ይናገሩ።</li>
-          <li>📢 <strong>ማስታወቂያ (Advertising)፦</strong> ምርትና አገልግሎትዎን በቀጥታ ይመዝግቡ።</li>
-          <li>🛒 <strong>የገበያ ዋጋ (Commodities)፦</strong> የዕለቱን የሸቀጦች እና የምርት ዋጋ ይከታተሉ።</li>
-        </ol>
+        <p><strong>📖 ስለ አፑ አጠቃቀም የሚፈልጉትን ይንኩ፦</strong></p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" onclick="triggerQuickAction('የAbaMelaAI አፕሊኬሽን ዋና ዋና አገልግሎቶችን በዝርዝር አስረዳኝ')">ℹ️ አጠቃላይ መመሪያ</button>
+          <button type="button" onclick="triggerQuickAction('በአባ መላ AI ላይ እንዴት ማስታወቂያ መለጠፍ እችላለሁ?')">📢 ማስታወቂያ አለጣጠፍ</button>
+          <button type="button" onclick="triggerQuickAction('የድምፅ መቀበያ (Voice Input) እንዴት እጠቀማለሁ?')">🎤 የድምፅ አጠቃቀም</button>
+        </div>
       </div>
     `;
-    if (chatInput) {
-      chatInput.value = "የAbaMelaAI አፕሊኬሽን ሁሉንም አገልግሎቶች በዝርዝር አስረዳኝ።";
-      chatInput.focus();
-    }
   } else if (page === "social") {
     adTitle.innerText = "📣 Social Media Broadcast / ማህበራዊ ሚዲያ";
     adFormArea.hidden = true;
     otherArea.hidden = false;
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
-        <p><strong>📲 የማህበራዊ ሚዲያ ስርጭት እና ማስታወቂያ ማዘጋጃ፦</strong></p>
-        <p>ለንግድዎ ወይም ለምርትዎ በ <strong>Telegram, Facebook, TikTok</strong> እና <strong>YouTube</strong> የሚሰራጩ ማራኪ የማስታወቂያ ጽሑፎችን በሰከንዶች ውስጥ ያዘጋጁ።</p>
-        <p style="font-size: 0.9em; color: #555; margin-top: 8px;">💡 <em>ዝግጁ የማስታወቂያ ጽሑፍ እንዲጻፍልዎ ከታች Send ይጫኑ።</em></p>
+        <p><strong>📲 ማስታወቂያ የሚዘጋጅበትን መድረክ ይምረጡ፦</strong></p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" onclick="triggerQuickAction('ለTelegram ቻናል የሚሆን ማራኪ የምርት ማስታወቂያ ጽሑፍ ጻፍልኝ')">✈️ ለTelegram አዘጋጅ</button>
+          <button type="button" onclick="triggerQuickAction('ለFacebook ገጽ የሚሆን የንግድ ማስታወቂያ ጽሑፍ ጻፍልኝ')">📘 ለFacebook አዘጋጅ</button>
+          <button type="button" onclick="triggerQuickAction('ለTikTok ቪዲዮ የሚሆን አጭር እና ሳቢ የማስታወቂያ ንግግር ጻፍልኝ')">🎵 ለTikTok አዘጋጅ</button>
+        </div>
       </div>
     `;
-    if (chatInput) {
-      chatInput.value = "ለማህበራዊ ሚዲያ (Facebook, Telegram, TikTok) የሚሆን ማራኪ የንግድ ማስታወቂያ ጽሑፍ አዘጋጅልኝ።";
-      chatInput.focus();
-    }
   } else if (page === "email") {
     adTitle.innerText = "✉️ Email Address / ኦፊሴላዊ ኢሜይል";
     adFormArea.hidden = true;
     otherArea.hidden = false;
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
-        <p><strong>📬 የድርጅቱ የመገናኛ አድራሻዎች፦</strong></p>
-        <p>ለንግድ ትስስር፣ ለማስታወቂያ አገልግሎት እና ለደንበኞች ድጋፍ በቀጥታ መልዕክት መላክ ይችላሉ።</p>
-        <p>🌐 <strong>ድርጅት፦</strong> RAB-AI US LLC / AbaMelaAI</p>
-        <p>📍 <strong>አካባቢ፦</strong> ወልቂጤ፣ ኢትዮጵያ / USA</p>
+        <p><strong>📬 የድርጅቱ መረጃ፦</strong> RAB-AI US LLC / AbaMelaAI (ወልቂጤ / USA)</p>
+        <button type="button" style="margin-top: 8px;" onclick="triggerQuickAction('ለንግድ አጋርነት እና ለደንበኞች ድጋፍ የሚላክ ኦፊሴላዊ የኢሜይል ደብዳቤ ጻፍልኝ')">✉️ የኢሜይል መልዕክት አዘጋጅ</button>
       </div>
     `;
   } else if (page === "users") {
@@ -342,8 +312,8 @@ function openAppPage(page) {
     otherArea.hidden = false;
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
-        <p><strong>🤝 የአባ መላ AI ደንበኞች እና ነጋዴዎች ማህበረሰብ፦</strong></p>
-        <p>በየዕለቱ የገበያ ዋጋ የሚከታተሉ ገዢዎች፣ አምራቾች እና አገልግሎት ሰጪዎች የሚገናኙበት የዲጂታል መድረክ ነው።</p>
+        <p><strong>🤝 የአባ መላ AI ደንበኞች እና ነጋዴዎች ማህበረሰብ</strong></p>
+        <button type="button" style="margin-top: 8px;" onclick="triggerQuickAction('አዳዲስ ደንበኞችን ወደ ንግዴ እንዴት መሳብ እችላለሁ?')">📈 የደንበኞች መሳቢያ ምክር</button>
       </div>
     `;
   } else if (page === "login" || page === "register" || page === "logout") {
@@ -352,8 +322,8 @@ function openAppPage(page) {
     otherArea.hidden = false;
     otherText.innerHTML = `
       <div style="text-align: right; line-height: 1.6;">
-        <p><strong>👤 የተጠቃሚ መለያ (Account Management)፦</strong></p>
-        <p>የ <strong>${page.toUpperCase()}</strong> አገልግሎት ተመርጧል። የግል መረጃዎን እና ማስታወቂያዎችዎን ለማስተዳደር የተጠቃሚ መለያዎን ይጠቀሙ።</p>
+        <p><strong>👤 የ ${page.toUpperCase()} አገልግሎት</strong></p>
+        <button type="button" style="margin-top: 8px;" onclick="triggerQuickAction('በአባ መላ AI ላይ የመለያ (Account) ደህንነት እንዴት ይጠበቃል?')">🔒 ስለ መለያ ደህንነት ጠይቅ</button>
       </div>
     `;
   } else {
