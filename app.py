@@ -218,8 +218,78 @@ def ai():
         current_date = datetime.now().strftime("%Y-%m-%d")
         return jsonify({"response": f"ዛሬ ቀኑ {current_date} ነው 📅"})
 
-    reply = responses.get(text, "አልገባኝም 🤖")
-    return jsonify({"response": reply})
+        # 1. ለApp More ቁልፎች እና ለገበያ ትስስር ፈጣን ብልህ መልሶች
+    if "ጤፍ" in text or "ስንዴ" in text or "በቆሎ" in text or "እህል" in text:
+        return jsonify({"response": "🌾 የዕለቱ የእህል ገበያ መረጃ፦ ጤፍ፣ ስንዴ እና በቆሎ በየሰዓቱ ከሽያጭ ማዕከላት ይዘመናሉ። ትክክለኛ የአካባቢዎን የኩንታል ዋጋ ለማወቅ ከተማዎን ይጥቀሱ።"})
+
+    elif "ቡና" in text:
+        return jsonify({"response": "☕ የቡና ገበያ መረጃ፦ የኢትዮጵያ ቡና በዕለቱ የምርት ገበያ (ECX) እና በአካባቢ ገበያ ተመን መሠረት ይሸጣል።"})
+
+    elif "ሲሚንቶ" in text or "ብረት" in text or "ግንባታ" in text:
+        return jsonify({"response": "🏗️ የግንባታ ዕቃዎች ገበያ፦ የሲሚንቶ እና የብረት ዋጋ እንደ ፋብሪካው እና ትራንስፖርት ርቀት ይለያያል።"})
+
+    elif "ዘይት" in text or "ስኳር" in text or "ሸቀጥ" in text:
+        return jsonify({"response": "🛢️ የመሠረታዊ ሸቀጦች ዋጋ፦ የምግብ ዘይት እና ስኳር በመደበኛ የገበያ ተመን እየተሰራጩ ነው።"})
+
+    elif "latitude" in text or "longitude" in text or "ያለሁበት ቦታ" in text:
+        return jsonify({"response": "📍 የመገኛ ቦታዎ (GPS) በተሳካ ሁኔታ ተነቧል! በዚህ አካባቢ ያሉ የንግድ ማዕከላትን እና የገበያ ቦታዎችን ለመፈለግ ዝግጁ ነኝ።"})
+
+    elif "python" in text or "flask" in text or "html" in text or "android" in text or "ኮድ" in text:
+        return jsonify({"response": "💻 የኮዲንግ ረዳት፦ የPython/Flask፣ HTML/JS ወይም Android APK ኮድዎን እዚህ ይላኩልኝ፤ ስህተቱን አርሜ ወይም አዲስ ኮድ ጽፌ እረዳዎታለሁ።"})
+
+    elif "telegram" in text or "facebook" in text or "tiktok" in text or "ማስታወቂያ" in text:
+        return jsonify({"response": "📣 የማህበራዊ ሚዲያ ማስታወቂያ ናሙና፦ ልዩ ቅናሽ! ጥራት ያላቸውን ምርቶች በተመጣጣኝ ዋጋ ከእኛ ዘንድ ያግኙ። ዛሬውኑ ይዘዙን!"})
+
+    elif "ምስል" in text or ".jpg" in text or ".png" in text:
+        return jsonify({"response": "🖼️ ምስልዎ በተሳካ ሁኔታ ደርሶኛል! ምስሉን በማስታወቂያ ላይ መለጠፍ ወይም ስለ ምርቱ መግለጫ ማዘጋጀት ይችላሉ።"})
+
+    # 2. በዲክሽነሪ ውስጥ ካለ ይመልሳል
+    if text in responses:
+        return jsonify({"response": responses[text]})
+
+    # 3. Online Dictionary ፍለጋ (API Key ባይኖር እንኳን በነፃ ከኢንተርኔት እንዲመልስ)
+    try:
+        import urllib.request
+        import urllib.parse
+        import json
+
+        if text.isascii() and len(text.split()) <= 2:
+            dict_url = f"https://dictionaryapi.dev{urllib.parse.quote(text)}"
+            req = urllib.request.urlopen(dict_url, timeout=3)
+            res_data = json.loads(req.read().decode("utf-8"))
+            meaning = res_data[0]["meanings"][0]["definitions"][0]["definition"]
+            return jsonify({"response": f"📖 {text.capitalize()}: {meaning}"})
+    except Exception:
+        pass
+
+    # 4. የOpenAI API Key በRender ላይ ከተጨመረ ለማንኛውም ጥያቄ ሙሉ AI መልስ ይሰጣል
+    openai_key = os.environ.get("OPENAI_API_KEY")
+    if openai_key:
+        try:
+            import urllib.request
+            import json
+            url = "https://openai.com"
+            headers = {
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {openai_key}"
+            }
+            payload = json.dumps({
+                "model": "gpt-4o-mini",
+                "messages": [
+                    {"role": "system", "content": "You are AbaMela AI, a helpful Ethiopian smart assistant speaking Amharic and English."},
+                    {"role": "user", "content": text}
+                ]
+            }).encode("utf-8")
+            req = urllib.request.Request(url, data=payload, headers=headers)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+                ai_reply = result["choices"][0]["message"]["content"]
+                return jsonify({"response": ai_reply})
+        except Exception as e:
+            print("OpenAI Error:", e)
+
+    # 5. የመጨረሻ አማራጭ
+    return jsonify({"response": f"🤖 ስለ «{text}» መረጃ በመፈለግ ላይ ነኝ። የበለጠ ዝርዝር መልስ እንድሰጥዎ ጥያቄዎን በአጭሩ ይግለጹልኝ ወይም ከ App More ሚኒዩ አንዱን አገልግሎት ይምረጡ።"})
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
