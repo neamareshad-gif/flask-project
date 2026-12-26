@@ -76,28 +76,28 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // የአባ መላ ምላሽን በድምፅ ማንበቢያ (Text-to-Speech)
+
+
+// የአባ መላ ምላሽን በድምፅ ማንበቢያ (ለ APK እና ለ Chrome Browser)
 function speakAbaMelaResponse(text) {
-    if (!("speechSynthesis" in window)) return;
+    if (!text) return;
 
-    window.speechSynthesis.cancel(); // ቀድሞ ሲናገር የነበረውን ያቆማል
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "am-ET"; 
-    utterance.rate = 1.0;
-    utterance.pitch = 1.0;
-    window.speechSynthesis.speak(utterance);
+    // 1. በዋናው AbaMelaAI APK ውስጥ ከሆነ የአንድሮይድ TTS ይጠቀማል
+    if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+        window.AndroidTTS.speak(text);
+        return;
+    }
+
+    // 2. በ Chrome Browser ውስጥ ከሆነ የብራውዘሩን ድምፅ ይጠቀማል
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "am-ET";
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+        window.speechSynthesis.speak(utterance);
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
