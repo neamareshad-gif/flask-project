@@ -79,7 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // የአባ መላ ምላሽን በድምፅ ማንበቢያ (ለ APK እና ለ Chrome Browser)
-function speakAbaMelaResponse(text) {
+
+
+// የአባ መላ ምላሽን እና Read Aloud በድምፅ ማንበቢያ (ለዋናው APK እና ለ Chrome)
+function speak(text) {
     if (!text) return;
 
     // 1. በዋናው AbaMelaAI APK ውስጥ ከሆነ የአንድሮይድ TTS ይጠቀማል
@@ -97,6 +100,10 @@ function speakAbaMelaResponse(text) {
         utterance.pitch = 1.0;
         window.speechSynthesis.speak(utterance);
     }
+}
+
+function speakAbaMelaResponse(text) {
+    speak(text);
 }
 
 
