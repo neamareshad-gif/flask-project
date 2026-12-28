@@ -364,8 +364,39 @@ function openAppPage(page) {
         <p><strong>🤝 የአባ መላ AI ደንበኞች እና ነጋዴዎች ማህበረሰብ</strong></p>
         <button type="button" style="margin-top: 8px;" onclick="triggerQuickAction('አዳዲስ ደንበኞችን ወደ ንግዴ እንዴት መሳብ እችላለሁ?')">📈 የደንበኞች መሳቢያ ምክር</button>
       </div>
+    `;    
+  } else if (page === "register") {
+    adTitle.innerText = "📝 Register / አዲስ ደንበኛ ምዝገባ";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <input id="regName" placeholder="ሙሉ ስም (Full Name)" style="width: 95%; padding: 8px; margin-bottom: 6px;" /><br>
+        <input id="regPhone" placeholder="ስልክ ቁጥር (ለምሳሌ 0911...)" style="width: 95%; padding: 8px; margin-bottom: 6px;" /><br>
+        <input id="regPass" type="password" placeholder="የይለፍ ቃል (Password)" style="width: 95%; padding: 8px; margin-bottom: 8px;" /><br>
+        <button type="button" onclick="submitRegister()" style="padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 4px;">✅ ተመዝገብ (Register)</button>
+        <p id="authMsg" style="margin-top: 8px; font-weight: bold;"></p>
+      </div>
     `;
-  } else if (page === "login" || page === "register" || page === "logout") {
+  } else if (page === "login") {
+    adTitle.innerText = "🔐 Login / ወደ መለያዎ ይግቡ";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerHTML = `
+      <div style="text-align: right; line-height: 1.6;">
+        <input id="loginPhone" placeholder="ስልክ ቁጥር (Phone)" style="width: 95%; padding: 8px; margin-bottom: 6px;" /><br>
+        <input id="loginPass" type="password" placeholder="የይለፍ ቃል (Password)" style="width: 95%; padding: 8px; margin-bottom: 8px;" /><br>
+        <button type="button" onclick="submitLogin()" style="padding: 8px 16px; background: #007bff; color: white; border: none; border-radius: 4px;">🔓 ግባ (Login)</button>
+        <p id="authMsg" style="margin-top: 8px; font-weight: bold;"></p>
+      </div>
+    `;
+  } else if (page === "logout") {
+    localStorage.removeItem("abamela_user");
+    adTitle.innerText = "🚪 Logout / ወጥተዋል";
+    adFormArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerText = "ከመለያዎ በሰላም ወጥተዋል።";
+    if (typeof speak === "function") speak("ከመለያዎ በሰላም ወጥተዋል።");
     adTitle.innerText = "🔐 Account / " + page.toUpperCase();
     adFormArea.hidden = true;
     otherArea.hidden = false;
