@@ -30,6 +30,62 @@ def init_db():
 
 init_db()
 
+def init_users_db():
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            full_name TEXT NOT NULL,
+            phone TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+init_users_db()
+
+@app.route("/api/register", methods=["POST"])
+def register_user():
+    data = request.get_json(force=True)
+    full_name = (data.get("full_name") or "").strip()
+    phone = (data.get("phone") or "").strip()
+    password = (data.get("password") or "").strip()
+
+    if not full_name or not phone or not password:
+        return jsonify({"status": "error", "message": "እባክዎ ስም፣ ስልክ ቁጥር እና የይለፍ ቃል ይሙሉ!"}), 400
+
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        c = conn.cursor()
+        c.execute(
+            "INSERT INTO users (full_name, phone, password, created_at) VALUES (?, ?, ?, ?)",
+            (full_name, phone, password, datetime.now().strftime("%Y-%m-%d %H:%M"))
+        )
+        conn.commit()
+        conn.close()
+        return jsonify({"status": "ok", "message": f"እንኳን ደህና መጡ {full_name}! ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል።"})
+    except sqlite3.IntegrityError:
+        return jsonify({"status": "error", "message": "ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል! እባክዎ Login ይጠቀሙ።"}), 400
+
+@app.route("/api/login", methods=["POST"])
+def login_user():
+    data = request.get_json(force=True)
+    phone = (data.get("phone") or "").strip()
+    password = (data.get("password") or "").strip()
+
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT full_name FROM users WHERE phone = ? AND password = ?", (phone, password))
+    user = c.fetchone()
+    conn.close()
+
+    if user:
+        return jsonify({"status": "ok", "full_name": user[0], "message": f"ሰላም {user[0]}! ወደ AbaMelaAI በተሳካ ሁኔታ ገብተዋል።"})
+    return jsonify({"status": "error", "message": "ስልክ ቁጥር ወይም የይለፍ ቃል ተሳስቷል!"}), 401
+
 @app.route("/")
 def home():
     return render_template("dashboard.html")
