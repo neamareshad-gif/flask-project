@@ -261,23 +261,21 @@ def ai():
     elif text == "ai" or "what is ai" in text or "ai ምንድን ነው" in text:
         return jsonify({"response": "AI means Artificial Intelligence 🤖 (ሰው ሠራሽ አስተውሎት ማለት ነው)።"})
     elif "ማነህ" in text or "አንተ ማነህ" in text:
-
-        return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
-        
+    
+        return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})        
     elif "ማንህ" in text:
         return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
-    
     elif "እኔ ማነኝ" in text or "እኔ ማን ነኝ" in text or "ረሻድ" in text or "reshad" in text or "አቡ ንዕማ" in text or "abu naema" in text or "ሬንቮ" in text:
 in text or "reshad" in text or "አቡ ንዕማ" in text or "abu naema" in text or "ሬንቮ" in text:
         return jsonify({"response": "እርስዎ ኢንጂነር ረሻድ አህመድ በሽር (አቡ ንዕማ / ሬንቮ) ነዎት! ከአዲስ አበባ ዩኒቨርሲቲ በኬሚስትሪ እና በሲቪል ኢንጂነሪንግ የተመረቁ፣ የAbaMelaAI እና የRainbow AI Solutions LLC መሥራችና ባለቤት ነዎት። 🌟"})
-    
+        
     elif "ማን ሰራህ" in text or "መስራች" in text or "ባለቤት" in text or "abamela" in text or "rainbow" in text:
         return jsonify({"response": "እኔ AbaMelaAI ነኝ፤ በኢንጂነር ረሻድ አህመድ በሽር (አቡ ንዕማ) የተገነባሁ እና በRainbow AI Solutions LLC ስር የሚተዳደር ዘመናዊ የኢትዮጵያ AI ረዳት ነኝ።"})
         
     elif "ፕሮጀክት" in text or "ስራዎች" in text or "ሥራዎች" in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text or "ቴሌኮም" in text or "ሳፋሪኮም" in text:
 in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
         return jsonify({"response": "🏗️ የኢንጂነር ረሻድ አህመድ በሽር ዋና ዋና ሥራዎች፦ 1) AbaMelaAI & Amharic NLP (17,000 ገጽ JSON dataset)፣ 2) GC ኮንትራክተር (መንገድ RR10-RR30፣ ድልድይ እና 30MW ዋይብ ወንዝ ግድብ ዲዛይን)፣ 3) የኢትዮ ቴሌኮም (EVD, Telebirr, POS) እና ሳፋሪኮም ፋይበር ኦፕቲክስ ፓርትነር፣ 4) የወልቂጤ ዩኒቨርሲቲ ዕቃዎች አቅርቦት፣ የከተማ መንገድ መብራት፣ CCTV እና እስከ 120 ሜትር የውሃ ቁፋሮ፣ 5) ባዮጋዝ ኃይል ማመንጫ፣ ማዕድን እና Yamma Academy ናቸው።"})
-    
+       
     elif "what time is it" in text or "time" in text:
         current_time = datetime.now().strftime("%H:%M:%S")
         return jsonify({"response": f"Current time is {current_time} ⏰"})
@@ -312,8 +310,7 @@ in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
 
     elif "telegram" in text or "facebook" in text or "tiktok" in text or "ማስታወቂያ" in text:
         return jsonify({"response": "📣 የማህበራዊ ሚዲያ ማስታወቂያ ናሙና፦ ልዩ ቅናሽ! ጥራት ያላቸውን ምርቶች በተመጣጣኝ ዋጋ ከእኛ ዘንድ ያግኙ። ዛሬውኑ ይዘዙን!"})
-    
-           
+               
     elif "ምስል" in text or ".jpg" in text or ".png" in text:
         return jsonify({"response": "🖼️ ምስልዎ በተሳካ ሁኔታ ደርሶኛል! ምስሉን በማስታወቂያ ላይ መለጠፍ ወይም ስለ ምርቱ መግለጫ ማዘጋጀት ይችላሉ።"})
                        
