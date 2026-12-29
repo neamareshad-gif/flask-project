@@ -261,10 +261,11 @@ def ai():
     elif text == "ai" or "what is ai" in text or "ai ምንድን ነው" in text:
         return jsonify({"response": "AI means Artificial Intelligence 🤖 (ሰው ሠራሽ አስተውሎት ማለት ነው)።"})
     elif "ማነህ" in text or "አንተ ማነህ" in text:
-    
-        return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})        
+            return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
+        
     elif "ማንህ" in text:
         return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
+
     elif "እኔ ማነኝ" in text or "እኔ ማን ነኝ" in text or "ረሻድ" in text or "reshad" in text or "አቡ ንዕማ" in text or "abu naema" in text or "ሬንቮ" in text:
 in text or "reshad" in text or "አቡ ንዕማ" in text or "abu naema" in text or "ሬንቮ" in text:
         return jsonify({"response": "እርስዎ ኢንጂነር ረሻድ አህመድ በሽር (አቡ ንዕማ / ሬንቮ) ነዎት! ከአዲስ አበባ ዩኒቨርሲቲ በኬሚስትሪ እና በሲቪል ኢንጂነሪንግ የተመረቁ፣ የAbaMelaAI እና የRainbow AI Solutions LLC መሥራችና ባለቤት ነዎት። 🌟"})
@@ -282,9 +283,11 @@ in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
     elif "date" in text or "today" in text:
         current_date = datetime.now().strftime("%Y-%m-%d")
         return jsonify({"response": f"Today's date is {current_date} 📅"})
+
     elif "ሰዓቱ ስንት ነው" in text:
         current_time = datetime.now().strftime("%H:%M:%S")
         return jsonify({"response": f"አሁን ሰዓቱ {current_time} ነው ⏰"})
+
     elif "ዛሬ ቀኑ ስንት ነው" in text or "ዛሬ ምን ቀን ነው" in text:
         current_date = datetime.now().strftime("%Y-%m-%d")
         return jsonify({"response": f"ዛሬ ቀኑ {current_date} ነው 📅"})
