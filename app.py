@@ -266,8 +266,13 @@ def ai():
     elif "ማንህ" in text:
         return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
 
+        elif "ማነህ" in text or "አንተ ማነህ" in text:
+        return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
+
+    elif "ማንህ" in text:
+        return jsonify({"response": "እኔ የ AbaMela AI ረዳት ነኝ 🤖"})
+
     elif "እኔ ማነኝ" in text or "እኔ ማን ነኝ" in text or "ረሻድ" in text or "reshad" in text or "አቡ ንዕማ" in text or "abu naema" in text or "ሬንቮ" in text:
-in text or "reshad" in text or "አቡ ንዕማ" in text or "abu naema" in text or "ሬንቮ" in text:
         return jsonify({"response": "እርስዎ ኢንጂነር ረሻድ አህመድ በሽር (አቡ ንዕማ / ሬንቮ) ነዎት! ከአዲስ አበባ ዩኒቨርሲቲ በኬሚስትሪ እና በሲቪል ኢንጂነሪንግ የተመረቁ፣ የAbaMelaAI እና የRainbow AI Solutions LLC መሥራችና ባለቤት ነዎት። 🌟"})
         
     elif "ማን ሰራህ" in text or "መስራች" in text or "ባለቤት" in text or "abamela" in text or "rainbow" in text:
