@@ -266,17 +266,17 @@ def ai():
 
     elif "እኔ ማነኝ" in text or "እኔ ማን ነኝ" in text or "ረሻድ" in text or "reshad" in text or "አቡ ንዕማ" in text or "abu naema" in text or "ሬንቮ" in text:
         return jsonify({"response": "እርስዎ ኢንጂነር ረሻድ አህመድ በሽር (አቡ ንዕማ / ሬንቮ) ነዎት! ከአዲስ አበባ ዩኒቨርሲቲ በኬሚስትሪ እና በሲቪል ኢንጂነሪንግ የተመረቁ፣ የAbaMelaAI እና የRainbow AI Solutions LLC መሥራችና ባለቤት ነዎት። 🌟"})
-
-    elif "ማን ሰራህ" in text or "መስራች" in text or "ባለቤት" in text or "abamela" in text or "rainbow" in text:
-        return jsonify({"response": "እኔ AbaMelaAI ነኝ፤ በኢንጂነር ረሻድ አህመድ በሽር (አቡ ንዕማ) የተገነባሁ እና በRainbow AI Solutions LLC ስር የሚተዳደር ዘመናዊ የኢትዮጵያ AI ረዳት ነኝ።"})      
             
+    elif "ማን ሰራህ" in text or "መስራች" in text or "ባለቤት" in text or "abamela" in text or "rainbow" in text:
+        return jsonify({"response": "እኔ AbaMelaAI ነኝ፤ በኢንጂነር ረሻድ አህመድ በሽር (አቡ ንዕማ) የተገነባሁ እና በRainbow AI Solutions LLC ስር የሚተዳደር ዘመናዊ የኢትዮጵያ AI ረዳት ነኝ።"})
+
     elif "ፕሮጀክት" in text or "ስራዎች" in text or "ሥራዎች" in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text or "ቴሌኮም" in text or "ሳፋሪኮም" in text:
-in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
         return jsonify({"response": "🏗️ የኢንጂነር ረሻድ አህመድ በሽር ዋና ዋና ሥራዎች፦ 1) AbaMelaAI & Amharic NLP (17,000 ገጽ JSON dataset)፣ 2) GC ኮንትራክተር (መንገድ RR10-RR30፣ ድልድይ እና 30MW ዋይብ ወንዝ ግድብ ዲዛይን)፣ 3) የኢትዮ ቴሌኮም (EVD, Telebirr, POS) እና ሳፋሪኮም ፋይበር ኦፕቲክስ ፓርትነር፣ 4) የወልቂጤ ዩኒቨርሲቲ ዕቃዎች አቅርቦት፣ የከተማ መንገድ መብራት፣ CCTV እና እስከ 120 ሜትር የውሃ ቁፋሮ፣ 5) ባዮጋዝ ኃይል ማመንጫ፣ ማዕድን እና Yamma Academy ናቸው።"})
-       
+
     elif "what time is it" in text or "time" in text:
         current_time = datetime.now().strftime("%H:%M:%S")
         return jsonify({"response": f"Current time is {current_time} ⏰"})
+
     elif "date" in text or "today" in text:
         current_date = datetime.now().strftime("%Y-%m-%d")
         return jsonify({"response": f"Today's date is {current_date} 📅"})
@@ -289,7 +289,7 @@ in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
         current_date = datetime.now().strftime("%Y-%m-%d")
         return jsonify({"response": f"ዛሬ ቀኑ {current_date} ነው 📅"})
 
-        # 1. ለApp More ቁልፎች እና ለገበያ ትስስር ፈጣን ብልህ መልሶች
+    # 1. ለApp More ቁልፎች እና ለገበያ ትስስር ፈጣን ብልህ መልሶች
     if "ጤፍ" in text or "ስንዴ" in text or "በቆሎ" in text or "እህል" in text:
         return jsonify({"response": "🌾 የዕለቱ የእህል ገበያ መረጃ፦ ጤፍ፣ ስንዴ እና በቆሎ በየሰዓቱ ከሽያጭ ማዕከላት ይዘመናሉ። ትክክለኛ የአካባቢዎን የኩንታል ዋጋ ለማወቅ ከተማዎን ይጥቀሱ።"})
 
@@ -310,19 +310,19 @@ in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
 
     elif "telegram" in text or "facebook" in text or "tiktok" in text or "ማስታወቂያ" in text:
         return jsonify({"response": "📣 የማህበራዊ ሚዲያ ማስታወቂያ ናሙና፦ ልዩ ቅናሽ! ጥራት ያላቸውን ምርቶች በተመጣጣኝ ዋጋ ከእኛ ዘንድ ያግኙ። ዛሬውኑ ይዘዙን!"})
-               
+
     elif "ምስል" in text or ".jpg" in text or ".png" in text:
         return jsonify({"response": "🖼️ ምስልዎ በተሳካ ሁኔታ ደርሶኛል! ምስሉን በማስታወቂያ ላይ መለጠፍ ወይም ስለ ምርቱ መግለጫ ማዘጋጀት ይችላሉ።"})
-                       
+
     elif "አጠቃቀም" in text or "ዋና ዋና አገልግሎቶች" in text:
         return jsonify({"response": "📚 የAbaMelaAI ዋና ዋና አገልግሎቶች፦ በድምፅና በጽሑፍ መወያየት፣ የዕለቱን የገበያ ዋጋ መከታተል፣ GPS አካባቢ መፈለግ፣ የኮዲንግ እርዳታ ማግኘት እና ማስታወቂያ መለጠፍ ናቸው።"})
-         
+
     elif "ማስታወቂያ መለጠፍ" in text:
         return jsonify({"response": "📢 ማስታወቂያ ለመለጠፍ፦ '☰ App More' የሚለውን ነክተው '📢 Advertising' ይምረጡ፤ ከዚያ የምርትዎን ርዕስ፣ መግለጫ እና ፎቶ አስገብተው ያስቀምጡ።"})
 
     elif "የድምፅ መቀበያ" in text or "voice input" in text:
-        return jsonify({"response": "🎤 የድምፅ መቀበያ (Voice Input) ለመጠቀም፦ ከመጻፊያው ሳጥን ጎን ያለውን የማይክሮፎን ምልክት (🎤) ነክተው በአማርኛ ወይም በእንግሊዝኛ ይናገሩ፤ ወዲያውኑ ወደ ጽሑፍ ይቀይረዋል።"})     
-    
+        return jsonify({"response": "🎤 የድምፅ መቀበያ (Voice Input) ለመጠቀም፦ ከመጻፊያው ሳጥን ጎን ያለውን የማይክሮፎን ምልክት (🎤) ነክተው በአማርኛ ወይም በእንግሊዝኛ ይናገሩ፤ ወዲያውኑ ወደ ጽሑፍ ይቀይረዋል።"})
+
     elif "ደህንነት" in text or "መለያ" in text:
         return jsonify({"response": "🔐 የመለያ (Account) ደህንነት፦ የይለፍ ቃልዎን (Password) በሚስጥር በመያዝ እና በተረጋገጠ መሣሪያ ብቻ በመግባት መረጃዎን መጠበቅ ይችላሉ።"})
 
@@ -330,7 +330,7 @@ in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
     if text in responses:
         return jsonify({"response": responses[text]})
 
-    # 3. Online Dictionary ፍለጋ (API Key ባይኖር እንኳን በነፃ ከኢንተርኔት እንዲመልስ)
+    # 3. Online Dictionary ፍለጋ
     try:
         import urllib.request
         import urllib.parse
@@ -345,7 +345,7 @@ in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
     except Exception:
         pass
 
-    # 4. የOpenAI API Key በRender ላይ ከተጨመረ ለማንኛውም ጥያቄ ሙሉ AI መልስ ይሰጣል
+    # 4. የOpenAI API Key በRender ላይ ከተጨመረ
     openai_key = os.environ.get("OPENAI_API_KEY")
     if openai_key:
         try:
@@ -376,3 +376,11 @@ in text or "ልምድ" in text or "portfolio" in text or "ድርጅት" in text:
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
+
+
+
+
+
+
+
+    
