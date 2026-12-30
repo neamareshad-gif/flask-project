@@ -34,8 +34,8 @@
 <div id="chat"></div>
 
 <div id="appMore">
-  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu">☰ App More</button>    
-  <div id="appMoreMenu" hidden>
+  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu">☰ App More</button>          
+<div id="appMoreMenu" hidden>
     <button type="button" onclick="openAppPage('advertising')">📢 Advertising</button>
     <button type="button" onclick="openAppPage('search')">🔎 Search</button>
     <button type="button" onclick="openAppPage('social')">📣 Social Media Broadcast</button>
@@ -72,7 +72,6 @@
     <button type="button" onclick="closeAdBox()" style="margin-top:8px;">✕ ዝጋ</button>
   </div>
 </div>
-
 <script>
 let input = document.getElementById("input");
 let sendBtn = document.getElementById("send");
@@ -157,7 +156,9 @@ function closeAppMore() {
   button.setAttribute("aria-expanded", "false");
 }
 
-function closeAdBox() { document.getElementById("adBox").hidden = true; }
+function closeAdBox() {
+  document.getElementById("adBox").hidden = true;
+}
 
 function triggerQuickAction(promptText) {
   const chatInput = document.getElementById("input");
@@ -265,26 +266,92 @@ function openAppPage(page) {
     `;
   } else if (page === "logout") {
     localStorage.removeItem("abamela_user");
-ዝርዝር መግለጫ ያስገቡ።"); return; }
-const fullDesc = ${desc}${price ? ' | 💰 ዋጋ፦ ' + price : ''}${phone ? ' | 📞 ስልክ፦ ' + phone : ''};
-btn.disabled = true; btn.innerText = "⏳ በመጫን ላይ...";
-fetch("/api/ads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: title, description: fullDesc, image_data: selectedAdImageData }) })
-.then(res => res.json()).then(data => {
-if (data.status === "ok" && data.ad) {
-renderAdCard(data.ad);
-["adTitleInput","adPriceInput","adPhoneInput","adDescInput","adImageInput"].forEach(id => document.getElementById(id).value = "");
-document.getElementById("adImagePreview").innerHTML = "";
-selectedAdImageData = ""; closeAdBox();
-speak(አዲስ ማስታወቂያ ወጥቷል፤ ${title}፤ ${price ? 'ዋጋ ' + price : ''});
-} else { alert("ማስታወቂያውን ማስቀመጥ አልተቻለም።"); }
-}).catch(() => alert("ከሰርቨር ጋር መገናኘት አልተቻለም።"))
-.finally(() => { btn.disabled = false; btn.innerText = "🚀 ማስታወቂያውን አውጣ"; });
+    titleEl.innerText = "🚪 Logout (ወጥተዋል)";
+    formArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerHTML = `<p>ከመለያዎ በሰላም ወጥተዋል።</p>`;
+  } else {
+    titleEl.innerText = page.toUpperCase();
+    formArea.hidden = true;
+    otherArea.hidden = false;
+    const note = (page === "games" || page === "social") ? `<p style="font-size:13px; color:#166534;">🛡️ <em>Curated Area: ገንቢ፣ ትምህርታዊ እና የፈጠራ ቴክኖሎጂ ይዘቶች ብቻ።</em></p>` : "";
+    const items = SUB_MENUS[page] || [];
+    const btns = items.map(([lbl, q]) => `<button type="button" onclick="triggerQuickAction('${q}')" style="margin:3px;">${lbl}</button>`).join(" ");
+    otherText.innerHTML = note + btns;
+  }
 }
+
+function submitRegister() {
+  const full_name = document.getElementById("regName").value.trim();
+  const phone = document.getElementById("regPhone").value.trim();
+  const password = document.getElementById("regPass").value.trim();
+  const msgBox = document.getElementById("authMsg");
+  if (!full_name || !phone || !password) { msgBox.innerText = "እባክዎ ስም፣ ስልክ እና የይለፍ ቃል ያስገቡ።"; msgBox.style.color = "red"; return; }
+  fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ full_name, phone, password }) })
+  .then(res => res.json()).then(data => { msgBox.innerText = data.message; msgBox.style.color = data.status === "ok" ? "green" : "red"; if (typeof speak === "function") speak(data.message); });
+}
+
+function submitLogin() {
+  const phone = document.getElementById("loginPhone").value.trim();
+  const password = document.getElementById("loginPass").value.trim();
+  const msgBox = document.getElementById("authMsg");
+  if (!phone || !password) { msgBox.innerText = "እባክዎ ስልክ ቁጥር እና የይለፍ ቃል ያስገቡ።"; msgBox.style.color = "red"; return; }
+  fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone, password }) })
+  .then(res => res.json()).then(data => { msgBox.innerText = data.message; msgBox.style.color = data.status === "ok" ? "green" : "red"; if (data.status === "ok") localStorage.setItem("abamela_user", data.full_name); if (typeof speak === "function") speak(data.message); });
+}
+
+function previewAdImage(event) {
+  const file = event.target.files[0];
+  const preview = document.getElementById("adImagePreview");
+  if (!file) { selectedAdImageData = ""; preview.innerHTML = ""; return; }
+  const reader = new FileReader();
+  reader.onload = function(e) { selectedAdImageData = e.target.result; preview.innerHTML = '<img src="' + selectedAdImageData + '" style="max-width:160px; border-radius:6px;" />'; };
+  reader.readAsDataURL(file);
+}
+
+function renderAdCard(ad) {
+  const card = document.createElement("div");
+  card.style.cssText = "border:1px solid #16a34a; padding:10px; margin:8px 0; border-radius:8px; background:#fff;";
+  const textP = document.createElement("p");
+  textP.style.margin = "0 0 6px 0";
+  textP.innerText = "📢 [ማስታወቂያ" + (ad.created_at ? " (" + ad.created_at + ")" : "") + "] " + ad.title + " — " + ad.description;
+  card.appendChild(textP);
+  if (ad.image_data) {
+    const img = document.createElement("img");
+    img.src = ad.image_data;
+    img.style.cssText = "max-width:220px; max-height:200px; border-radius:6px; display:block;";
+    card.appendChild(img);
+  }
+  chat.appendChild(card);
+}
+
+function submitAdToChat() {
+  const title = document.getElementById("adTitleInput").value.trim();
+  const price = document.getElementById("adPriceInput").value.trim();
+  const phone = document.getElementById("adPhoneInput").value.trim();
+  const desc = document.getElementById("adDescInput").value.trim();
+  const btn = document.getElementById("publishAdBtn");
+  if (!title || !desc) { alert("እባክዎ የምርት ስም እና ዝርዝር መግለጫ ያስገቡ።"); return; }
+  const fullDesc = `${desc}${price ? ' | 💰 ዋጋ፦ ' + price : ''}${phone ? ' | 📞 ስልክ፦ ' + phone : ''}`;
+  btn.disabled = true; btn.innerText = "⏳ በመጫን ላይ...";
+  fetch("/api/ads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: title, description: fullDesc, image_data: selectedAdImageData }) })
+  .then(res => res.json()).then(data => {
+    if (data.status === "ok" && data.ad) {
+      renderAdCard(data.ad);
+      ["adTitleInput","adPriceInput","adPhoneInput","adDescInput","adImageInput"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("adImagePreview").innerHTML = "";
+      selectedAdImageData = ""; closeAdBox();
+      speak(`አዲስ ማስታወቂያ ወጥቷል፤ ${title}፤ ${price ? 'ዋጋ ' + price : ''}`);
+    } else { alert("ማስታወቂያውን ማስቀመጥ አልተቻለም።"); }
+  }).catch(() => alert("ከሰርቨር ጋር መገናኘት አልተቻለም።"))
+  .finally(() => { btn.disabled = false; btn.innerText = "🚀 ማስታወቂያውን አውጣ"; });
+}
+
 window.addEventListener("DOMContentLoaded", () => {
-fetch("/api/ads").then(res => res.json()).then(data => { if (data.ads && Array.isArray(data.ads)) data.ads.reverse().forEach(ad => renderAdCard(ad)); }).catch(() => {});
+  fetch("/api/ads").then(res => res.json()).then(data => { if (data.ads && Array.isArray(data.ads)) data.ads.reverse().forEach(ad => renderAdCard(ad)); }).catch(() => {});
 });
+
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/static/service-worker.js");
 </script>
-<script src="/static/voice.js"></script>
 </body>
 </html>
