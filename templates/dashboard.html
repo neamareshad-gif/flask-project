@@ -221,95 +221,121 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function openAppPage(page) {
-    const box = document.getElementById("appPageBox");
-    const content = document.getElementById("appPageContent");
-    if (!box || !content) return;
-    box.style.display = "block";
+  const box = document.getElementById("adBox");
+  const titleEl = document.getElementById("adBoxTitle");
+  const formArea = document.getElementById("adFormArea");
+  const otherArea = document.getElementById("otherServiceArea");
+  const otherText = document.getElementById("otherServiceText");
+  if (!box) return;
 
-    if (page === "advertising") {
-        content.innerHTML = `
-            <h3>📢 Advertising (የማስታወቂያ ምዝገባ)</h3>
-            <input type="text" id="adTitle" placeholder="የምርት ስም / ርዕስ (ለምሳሌ፦ ጤፍ፣ ስልክ)..." style="width:95%; padding:8px; margin-bottom:8px;">
-            <input type="text" id="adPrice" placeholder="ዋጋ (ለምሳሌ፦ 12,000 ብር)..." style="width:95%; padding:8px; margin-bottom:8px;">
-            <input type="text" id="adPhone" placeholder="ስልክ ቁጥር (ለምሳሌ፦ 0911...)..." style="width:95%; padding:8px; margin-bottom:8px;">
-            <textarea id="adDesc" placeholder="የምርቱ ዝርዝር መግለጫ..." style="width:95%; padding:8px; margin-bottom:8px;"></textarea>
-            <label style="font-size:13px; display:block; margin-bottom:5px;">🖼️ የምርት ፎቶ ይምረጡ (አማራጭ)፦</label>
-            <input type="file" id="adImageFile" accept="image/*" style="margin-bottom:10px;"><br>
-            <button onclick="submitAd()" style="background:#2e7d32; color:white; padding:8px 15px; border:none; border-radius:6px;">🚀 ማስታወቂያውን አውጣ</button>
-            <button onclick="closeAppPage()" style="background:#777; color:white; padding:8px 12px; border:none; border-radius:6px; margin-left:6px;">✕ ዝጋ</button>
-        `;
-    } else if (page === "login" || page === "register") {
-        const isReg = (page === "register");
-        content.innerHTML = `
-            <h3>${isReg ? "📝 አዲስ ተጠቃሚ መመዝገቢያ (Register)" : "🔐 ወደ መለያዎ ይግቡ (Login)"}</h3>
-            ${isReg ? '<input type="text" id="regName" placeholder="ሙሉ ስምዎ..." style="width:95%; padding:8px; margin-bottom:8px;">' : ''}
-            <input type="text" id="${isReg ? 'regPhone' : 'loginPhone'}" placeholder="ስልክ ቁጥር ወይም ኢሜይል..." style="width:95%; padding:8px; margin-bottom:8px;">
-            <input type="password" id="${isReg ? 'regPass' : 'loginPass'}" placeholder="የይለፍ ቃል (Password)..." style="width:95%; padding:8px; margin-bottom:10px;">
-            <p id="authMsg" style="font-weight:bold; margin:6px 0;"></p>
-            <button onclick="${isReg ? 'submitRegister()' : 'submitLogin()'}" style="background:#1976d2; color:white; padding:8px 15px; border:none; border-radius:6px;">
-                ${isReg ? "✅ ተመዝገብ" : "🔓 ግባ"}
-            </button>
-            <button onclick="closeAppPage()" style="background:#777; color:white; padding:8px 12px; border:none; border-radius:6px; margin-left:6px;">✕ ዝጋ</button>
-        `;
-    } else if (page === "logout") {
-        localStorage.removeItem("abamela_user");
-        content.innerHTML = `<h3>🚪 ወጥተዋል (Logged Out)</h3><p>ከመለያዎ በሰላም ወጥተዋል።</p><button onclick="closeAppPage()">✕ ዝጋ</button>`;
-    } else if (page === "commodities") {
-        content.innerHTML = `
-            <h3>🛒 Commodities (የዕለቱ ገበያ ዋጋ)</h3>
-            <button onclick="quickAsk('የዛሬ የጤፍ ዋጋ ስንት ነው?')">🌾 ጤፍና እህል</button>
-            <button onclick="quickAsk('የዛሬ የቡና ዋጋ ስንት ነው?')">☕ ቡና</button>
-            <button onclick="quickAsk('የሲሚንቶ እና ብረት ዋጋ')">🏗️ ግንባታ</button>
-            <button onclick="closeAppPage()" style="margin-left:8px;">✕ ዝጋ</button>
-        `;
-    } else {
-        content.innerHTML = `
-            <h3>📌 ${page.toUpperCase()}</h3>
-            <p>ይህንን አገልግሎት ለመጠቀም ከታች ባለው መጻፊያ ጥያቄዎን ይጠይቁ።</p>
-            <button onclick="quickAsk('${page} መረጃ ስጠኝ')">🔍 መረጃ ጠይቅ</button>
-            <button onclick="closeAppPage()" style="margin-left:8px;">✕ ዝጋ</button>
-        `;
-    }
+  box.hidden = false;
+
+  if (page === "advertising") {
+    titleEl.innerText = "📢 Advertising (የማስታወቂያ ምዝገባ)";
+    formArea.hidden = false;
+    otherArea.hidden = true;
+  } else if (page === "login" || page === "register") {
+    const isReg = (page === "register");
+    titleEl.innerText = isReg ? "📝 አዲስ ተጠቃሚ መመዝገቢያ (Register)" : "🔐 ወደ መለያዎ ይግቡ (Login)";
+    formArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerHTML = `
+      ${isReg ? '<input type="text" id="regName" placeholder="ሙሉ ስምዎ..." style="width:95%; padding:8px; margin-bottom:8px;"><br>' : ''}
+      <input type="text" id="${isReg ? 'regPhone' : 'loginPhone'}" placeholder="ስልክ ቁጥር ወይም ኢሜይል..." style="width:95%; padding:8px; margin-bottom:8px;"><br>
+      <input type="password" id="${isReg ? 'regPass' : 'loginPass'}" placeholder="የይለፍ ቃል (Password)..." style="width:95%; padding:8px; margin-bottom:10px;"><br>
+      <p id="authMsg" style="font-weight:bold; margin:6px 0;"></p>
+      <button type="button" onclick="${isReg ? 'submitRegister()' : 'submitLogin()'}" style="background:#1976d2; color:white; padding:8px 15px; border:none; border-radius:6px;">
+        ${isReg ? "✅ ተመዝገብ" : "🔓 ግባ"}
+      </button>
+    `;
+  } else if (page === "logout") {
+    localStorage.removeItem("abamela_user");
+    titleEl.innerText = "🚪 Logout (ወጥተዋል)";
+    formArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerHTML = `<p>ከመለያዎ በሰላም ወጥተዋል።</p>`;
+  } else if (page === "commodities") {
+    titleEl.innerText = "🛒 Commodities (የዕለቱ ገበያ ዋጋ)";
+    formArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerHTML = `
+      <p>የዕለቱን የገበያ ዋጋ ለማወቅ ከታች አንዱን ይምረጡ፦</p>
+      <button type="button" onclick="triggerQuickAction('የዛሬ የጤፍ እና የእህል ዋጋ ስንት ነው?')">🌾 ጤፍና እህል</button>
+      <button type="button" onclick="triggerQuickAction('የዛሬ የቡና ዋጋ ስንት ነው?')">☕ ቡና</button>
+      <button type="button" onclick="triggerQuickAction('የሲሚንቶ እና ብረት ዋጋ')">🏗️ ግንባታ</button>
+      <button type="button" onclick="triggerQuickAction('የዘይት እና ስኳር ዋጋ')">🛢️ ሸቀጦች</button>
+    `;
+  } else {
+    const names = {
+      search: "🔎 Search (ፍለጋ)",
+      social: "📣 Social Media Broadcast",
+      tutorial: "📚 Tutorial (የአጠቃቀም መመሪያ)",
+      network: "📡 Telecommunications & Network",
+      coding: "💻 Coding Guideline",
+      location: "📍 Location & Mapping (GPS)",
+      email: "✉️ Email Address",
+      users: "👥 Customers / Users"
+    };
+    titleEl.innerText = names[page] || page.toUpperCase();
+    formArea.hidden = true;
+    otherArea.hidden = false;
+    otherText.innerHTML = `
+      <p>ይህንን አገልግሎት ለመጀመር ከታች ያለውን ቁልፍ ይጫኑ ወይም ጥያቄዎን ይጻፉ፦</p>
+      <button type="button" onclick="triggerQuickAction('${page} መረጃ ስጠኝ')">🔍 አገልግሎቱን ጀምር</button>
+    `;
+  }
 }
 
 function submitRegister() {
-    const full_name = document.getElementById("regName").value;
-    const phone = document.getElementById("regPhone").value;
-    const password = document.getElementById("regPass").value;
-    const msgBox = document.getElementById("authMsg");
+  const full_name = document.getElementById("regName").value.trim();
+  const phone = document.getElementById("regPhone").value.trim();
+  const password = document.getElementById("regPass").value.trim();
+  const msgBox = document.getElementById("authMsg");
 
-    fetch("/api/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ full_name, phone, password })
-    })
-    .then(res => res.json())
-    .then(data => {
-        msgBox.innerText = data.message;
-        msgBox.style.color = data.status === "ok" ? "green" : "red";
-        if (typeof speak === "function") speak(data.message);
-    });
+  if (!full_name || !phone || !password) {
+    msgBox.innerText = "እባክዎ ስም፣ ስልክ እና የይለፍ ቃል ያስገቡ።";
+    msgBox.style.color = "red";
+    return;
+  }
+
+  fetch("/api/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ full_name, phone, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+    msgBox.innerText = data.message;
+    msgBox.style.color = data.status === "ok" ? "green" : "red";
+    if (typeof speak === "function") speak(data.message);
+  });
 }
 
 function submitLogin() {
-    const phone = document.getElementById("loginPhone").value;
-    const password = document.getElementById("loginPass").value;
-    const msgBox = document.getElementById("authMsg");
+  const phone = document.getElementById("loginPhone").value.trim();
+  const password = document.getElementById("loginPass").value.trim();
+  const msgBox = document.getElementById("authMsg");
 
-    fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, password })
-    })
-    .then(res => res.json())
-    .then(data => {
-        msgBox.innerText = data.message;
-        msgBox.style.color = data.status === "ok" ? "green" : "red";
-        if (data.status === "ok") {
-            localStorage.setItem("abamela_user", data.full_name);
-        }
-        if (typeof speak === "function") speak(data.message);
-    });
+  if (!phone || !password) {
+    msgBox.innerText = "እባክዎ ስልክ ቁጥር እና የይለፍ ቃል ያስገቡ።";
+    msgBox.style.color = "red";
+    return;
+  }
+
+  fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ phone, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+    msgBox.innerText = data.message;
+    msgBox.style.color = data.status === "ok" ? "green" : "red";
+    if (data.status === "ok") {
+      localStorage.setItem("abamela_user", data.full_name);
+    }
+    if (typeof speak === "function") speak(data.message);
+  });
 }
 
 function previewAdImage(event) {
