@@ -34,13 +34,13 @@
 <div id="chat"></div>
 
 <div id="appMore">
-  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu">☰ App More</button>
+  <button type="button" onclick="toggleAppMore()" aria-expanded="false" aria-controls="appMoreMenu">☰ App More</button>    
   <div id="appMoreMenu" hidden>
     <button type="button" onclick="openAppPage('advertising')">📢 Advertising</button>
     <button type="button" onclick="openAppPage('search')">🔎 Search</button>
     <button type="button" onclick="openAppPage('social')">📣 Social Media Broadcast</button>
     <button type="button" onclick="openAppPage('tutorial')">📚 Tutorial</button>
-    <button type="button" onclick="openAppPage('commodities')">🛒 Commodities</button>    
+    <button type="button" onclick="openAppPage('commodities')">🛒 Commodities</button>
     <button type="button" onclick="openAppPage('games')">🎮 Game Plays</button>
     <button type="button" onclick="openAppPage('network')">📡 Telecommunications &amp; Network</button>
     <button type="button" onclick="openAppPage('coding')">💻 Coding Guideline</button>
@@ -55,7 +55,7 @@
 </div>
 
 <div id="adBox" hidden style="border:2px solid #16a34a; padding:12px; margin-top:10px; border-radius:8px; background:#f0fdf4;">
-  <h3 id="adBoxTitle" style="margin-top:0;">📢 Advertising</h3>    
+  <h3 id="adBoxTitle" style="margin-top:0;">📢 Advertising</h3>
   <div id="adFormArea">
     <input id="adTitleInput" type="text" placeholder="የምርት ስም / ርዕስ (ምሳሌ፦ ጤፍ፣ ቡና)..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
     <input id="adPriceInput" type="text" placeholder="ዋጋ (ምሳሌ፦ 12,000 ብር)..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
@@ -67,7 +67,12 @@
     <button type="button" id="publishAdBtn" onclick="submitAdToChat()">🚀 ማስታወቂያውን አውጣ</button>
     <button type="button" onclick="closeAdBox()">✕ ዝጋ</button>
   </div>
+  <div id="otherServiceArea" hidden>
+    <div id="otherServiceText"></div>
+    <button type="button" onclick="closeAdBox()" style="margin-top:8px;">✕ ዝጋ</button>
+  </div>
 </div>
+
 <script>
 let input = document.getElementById("input");
 let sendBtn = document.getElementById("send");
@@ -152,61 +157,33 @@ function closeAppMore() {
   button.setAttribute("aria-expanded", "false");
 }
 
-function closeAdBox() { document.getElementById("adBox").hidden = true; 
-}
+function closeAdBox() { document.getElementById("adBox").hidden = true; }
 
 function triggerQuickAction(promptText) {
   const chatInput = document.getElementById("input");
   const sendBtn = document.getElementById("send");
-  
-  // የApp More ሳጥንን ዘግቶ ወደ ውይይቱ ይመልሳል
   document.getElementById("adBox").hidden = true;
-  
-  if (chatInput) {
-    chatInput.value = promptText;
-    chatInput.focus();
-  }
-  
-  if (sendBtn) {
-    sendBtn.click();
-  }
+  if (chatInput) { chatInput.value = promptText; chatInput.focus(); }
+  if (sendBtn) { sendBtn.click(); }
 }
 
-
-// 🖼️ Image ቁልፍ ተነክቶ ፎቶ ሲመረጥ የሚሰራ ኮድ
 document.addEventListener("DOMContentLoaded", () => {
   const imagePicker = document.getElementById("imagePicker");
-  const imagePreview = document.getElementById("imagePreview");
   const chatBox = document.getElementById("chat");
   const chatInput = document.getElementById("input");
   const sendBtn = document.getElementById("send");
-
   if (imagePicker) {
     imagePicker.addEventListener("change", function(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(e) {
-        const imgDataUrl = e.target.result;
-
-        // 1. የተመረጠውን ፎቶ በውይይቱ (Chat) ውስጥ ያሳያል
         if (chatBox) {
           const imgMsg = document.createElement("div");
           imgMsg.style.margin = "10px 0";
-          imgMsg.innerHTML = `
-            <p><strong>🖼️ የተመረጠ ምስል (${file.name})፦</strong></p>
-            <img src="${imgDataUrl}" style="max-width: 220px; border-radius: 8px; border: 1px solid #ccc;" />
-          `;
+          imgMsg.innerHTML = `<p><strong>🖼️ የተመረጠ ምስል (${file.name})፦</strong></p><img src="${e.target.result}" style="max-width:220px; border-radius:8px; border:1px solid #ccc;" />`;
           chatBox.appendChild(imgMsg);
         }
-
-        // 2. በ Settings ውስጥ ባለው Preview ላይም ያሳያል
-        if (imagePreview) {
-          imagePreview.innerHTML = `<img src="${imgDataUrl}" style="max-width: 120px; margin-top: 5px;" />`;
-        }
-
-        // 3. ስለ ፎቶው መረጃ ወደ AI እንዲጠይቅ በመጻፊያው ሳጥን ውስጥ ያስገባል
         if (chatInput) {
           chatInput.value = `ይህንን ምስል (${file.name}) አይተህ ዝርዝር መረጃ እና ማብራሪያ ስጠኝ።`;
           chatInput.focus();
@@ -218,6 +195,49 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+const SUB_MENUS = {
+  commodities: [
+    ["🌾 ጤፍና እህል", "የዛሬ የጤፍ እና የእህል ዋጋ ስንት ነው?"],
+    ["☕ ቡና", "የዛሬ የቡና ዋጋ ስንት ነው?"],
+    ["🏗️ ግንባታ", "የሲሚንቶ እና ብረት ዋጋ"],
+    ["🛢️ ሸቀጦች", "የዘይት እና ስኳር ዋጋ"]
+  ],
+  games: [
+    ["🏑 ባህላዊ ጥያቄና መልስ", "የኢትዮጵያ ባህላዊ የገና እና የገበጣ ጥያቄና መልስ ጨዋታ ጀምርልኝ"],
+    ["🧠 የሎጂክ እንቆቅልሽ", "የአእምሮ ማሰሪያ የሂሳብ እና የሎጂክ እንቆቅልሽ ስጠኝ"],
+    ["🚀 የፈጠራ ቴክኖሎጂ", "ለታዳጊዎች የፈጠራ እና የቴክኖሎጂ ችሎታ ማዳበሪያ ጨዋታ አቅርብ"]
+  ],
+  coding: [
+    ["🐍 Python / Flask", "የPython እና Flask ኮድ አጻጻፍ መመሪያ ስጠኝ"],
+    ["🌐 HTML / JS", "የHTML, CSS እና JavaScript ድረ-ገጽ አሠራር አሳየኝ"],
+    ["📱 Android APK", "የAndroid APK አፕሊኬሽን ግንባታ መመሪያ ስጠኝ"]
+  ],
+  tutorial: [
+    ["🤖 ዋና አገልግሎቶች", "የAbaMelaAI ዋና ዋና አገልግሎቶች አጠቃቀም አብራራልኝ"],
+    ["🎤 የድምፅ አጠቃቀም", "የድምፅ መቀበያ Voice Input እንዴት እንደሚሠራ አሳየኝ"],
+    ["📢 ማስታወቂያ አወጣጥ", "ማስታወቂያ መለጠፍ እንዴት እንደሚቻል አብራራልኝ"]
+  ],
+  search: [
+    ["🤖 AI ምንድን ነው?", "AI ምንድን ነው? በአማርኛ አብራራልኝ"],
+    ["📅 ቀንና ሰዓት", "ዛሬ ቀኑ ስንት ነው እና ሰዓቱ ስንት ነው?"],
+    ["🌟 ስለ AbaMelaAI", "ስለ AbaMelaAI እና መሥራቹ ኢንጂነር ረሻድ መረጃ ስጠኝ"]
+  ],
+  social: [
+    ["📱 Telegram / Facebook", "ለTelegram እና Facebook የሚሆን ገንቢ የንግድ ማስታወቂያ ጽሑፍ አዘጋጅልኝ"],
+    ["🎬 Educational TikTok", "ለTikTok የሚሆን አስተማሪ እና የቴክኖሎጂ ፈጠራ መልዕክት አዘጋጅልኝ"]
+  ],
+  network: [
+    ["📶 Ethio Telecom / Telebirr", "ስለ ኢትዮ ቴሌኮም EVD, Telebirr እና POS አገልግሎቶች መረጃ ስጠኝ"],
+    ["🌐 Safaricom / Fiber", "ስለ ሳፋሪኮም ፋይበር ኦፕቲክስ እና ኢንተርኔት ኔትወርክ መረጃ ስጠኝ"]
+  ],
+  location: [
+    ["📍 GPS አካባቢ ፈልግ", "ያለሁበት ቦታ GPS እና በአካባቢዬ ያሉ የንግድ ማዕከላትን ፈልግልኝ"],
+    ["🗺️ የገበያ ማዕከላት", "የወልቂጤ እና የአዲስ አበባ ዋና ዋና የገበያ ማዕከላትን አሳየኝ"]
+  ],
+  email: [["✉️ የኢሜይል ናሙና አዘጋጅ", "ለንግድ አጋርነት እና ለደንበኞች ድጋፍ የሚላክ ኦፊሴላዊ የኢሜይል ደብዳቤ ጻፍልኝ"]],
+  users: [["👥 የደንበኞች መመሪያ", "የተመዘገቡ ደንበኞች እና የመለያ ደህንነት መመሪያ ስጠኝ"]]
+};
+
 function openAppPage(page) {
   const box = document.getElementById("adBox");
   const titleEl = document.getElementById("adBoxTitle");
@@ -225,7 +245,6 @@ function openAppPage(page) {
   const otherArea = document.getElementById("otherServiceArea");
   const otherText = document.getElementById("otherServiceText");
   if (!box) return;
-
   box.hidden = false;
 
   if (page === "advertising") {
@@ -242,172 +261,28 @@ function openAppPage(page) {
       <input type="text" id="${isReg ? 'regPhone' : 'loginPhone'}" placeholder="ስልክ ቁጥር ወይም ኢሜይል..." style="width:95%; padding:8px; margin-bottom:8px;"><br>
       <input type="password" id="${isReg ? 'regPass' : 'loginPass'}" placeholder="የይለፍ ቃል (Password)..." style="width:95%; padding:8px; margin-bottom:10px;"><br>
       <p id="authMsg" style="font-weight:bold; margin:6px 0;"></p>
-      <button type="button" onclick="${isReg ? 'submitRegister()' : 'submitLogin()'}" style="background:#1976d2; color:white; padding:8px 15px; border:none; border-radius:6px;">
-        ${isReg ? "✅ ተመዝገብ" : "🔓 ግባ"}
-      </button>
+      <button type="button" onclick="${isReg ? 'submitRegister()' : 'submitLogin()'}" style="background:#1976d2; color:white; padding:8px 15px; border:none; border-radius:6px;">${isReg ? "✅ ተመዝገብ" : "🔓 ግባ"}</button>
     `;
   } else if (page === "logout") {
     localStorage.removeItem("abamela_user");
-    titleEl.innerText = "🚪 Logout (ወጥተዋል)";
-    formArea.hidden = true;
-    otherArea.hidden = false;
-    otherText.innerHTML = `<p>ከመለያዎ በሰላም ወጥተዋል።</p>`;
-  } else if (page === "commodities") {
-    titleEl.innerText = "🛒 Commodities (የዕለቱ ገበያ ዋጋ)";
-    formArea.hidden = true;
-    otherArea.hidden = false;
-    otherText.innerHTML = `
-      <p>የዕለቱን የገበያ ዋጋ ለማወቅ ከታች አንዱን ይምረጡ፦</p>
-      <button type="button" onclick="triggerQuickAction('የዛሬ የጤፍ እና የእህል ዋጋ ስንት ነው?')">🌾 ጤፍና እህል</button>
-      <button type="button" onclick="triggerQuickAction('የዛሬ የቡና ዋጋ ስንት ነው?')">☕ ቡና</button>
-      <button type="button" onclick="triggerQuickAction('የሲሚንቶ እና ብረት ዋጋ')">🏗️ ግንባታ</button>
-      <button type="button" onclick="triggerQuickAction('የዘይት እና ስኳር ዋጋ')">🛢️ ሸቀጦች</button>
-    `;
-  } else {
-    const names = {
-      search: "🔎 Search (ፍለጋ)",
-      social: "📣 Social Media Broadcast",
-      tutorial: "📚 Tutorial (የአጠቃቀም መመሪያ)",
-      network: "📡 Telecommunications & Network",
-      coding: "💻 Coding Guideline",
-      location: "📍 Location & Mapping (GPS)",
-      email: "✉️ Email Address",
-      users: "👥 Customers / Users"
-    };
-    titleEl.innerText = names[page] || page.toUpperCase();
-    formArea.hidden = true;
-    otherArea.hidden = false;
-    otherText.innerHTML = `
-      <p>ይህንን አገልግሎት ለመጀመር ከታች ያለውን ቁልፍ ይጫኑ ወይም ጥያቄዎን ይጻፉ፦</p>
-      <button type="button" onclick="triggerQuickAction('${page} መረጃ ስጠኝ')">🔍 አገልግሎቱን ጀምር</button>
-    `;
-  }
+ዝርዝር መግለጫ ያስገቡ።"); return; }
+const fullDesc = ${desc}${price ? ' | 💰 ዋጋ፦ ' + price : ''}${phone ? ' | 📞 ስልክ፦ ' + phone : ''};
+btn.disabled = true; btn.innerText = "⏳ በመጫን ላይ...";
+fetch("/api/ads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: title, description: fullDesc, image_data: selectedAdImageData }) })
+.then(res => res.json()).then(data => {
+if (data.status === "ok" && data.ad) {
+renderAdCard(data.ad);
+["adTitleInput","adPriceInput","adPhoneInput","adDescInput","adImageInput"].forEach(id => document.getElementById(id).value = "");
+document.getElementById("adImagePreview").innerHTML = "";
+selectedAdImageData = ""; closeAdBox();
+speak(አዲስ ማስታወቂያ ወጥቷል፤ ${title}፤ ${price ? 'ዋጋ ' + price : ''});
+} else { alert("ማስታወቂያውን ማስቀመጥ አልተቻለም።"); }
+}).catch(() => alert("ከሰርቨር ጋር መገናኘት አልተቻለም።"))
+.finally(() => { btn.disabled = false; btn.innerText = "🚀 ማስታወቂያውን አውጣ"; });
 }
-
-function submitRegister() {
-  const full_name = document.getElementById("regName").value.trim();
-  const phone = document.getElementById("regPhone").value.trim();
-  const password = document.getElementById("regPass").value.trim();
-  const msgBox = document.getElementById("authMsg");
-
-  if (!full_name || !phone || !password) {
-    msgBox.innerText = "እባክዎ ስም፣ ስልክ እና የይለፍ ቃል ያስገቡ።";
-    msgBox.style.color = "red";
-    return;
-  }
-
-  fetch("/api/register", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ full_name, phone, password })
-  })
-  .then(res => res.json())
-  .then(data => {
-    msgBox.innerText = data.message;
-    msgBox.style.color = data.status === "ok" ? "green" : "red";
-    if (typeof speak === "function") speak(data.message);
-  });
-}
-
-function submitLogin() {
-  const phone = document.getElementById("loginPhone").value.trim();
-  const password = document.getElementById("loginPass").value.trim();
-  const msgBox = document.getElementById("authMsg");
-
-  if (!phone || !password) {
-    msgBox.innerText = "እባክዎ ስልክ ቁጥር እና የይለፍ ቃል ያስገቡ።";
-    msgBox.style.color = "red";
-    return;
-  }
-
-  fetch("/api/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ phone, password })
-  })
-  .then(res => res.json())
-  .then(data => {
-    msgBox.innerText = data.message;
-    msgBox.style.color = data.status === "ok" ? "green" : "red";
-    if (data.status === "ok") {
-      localStorage.setItem("abamela_user", data.full_name);
-    }
-    if (typeof speak === "function") speak(data.message);
-  });
-}
-
-function previewAdImage(event) {
-  const file = event.target.files[0];
-  const preview = document.getElementById("adImagePreview");
-  if (!file) { selectedAdImageData = ""; preview.innerHTML = ""; return; }
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    selectedAdImageData = e.target.result;
-    preview.innerHTML = '<img src="' + selectedAdImageData + '" alt="Preview" style="max-width:160px; max-height:140px; border-radius:6px; border:1px solid #ccc;" />';
-  };
-  reader.readAsDataURL(file);
-}
-
-function renderAdCard(ad) {
-  const card = document.createElement("div");
-  card.style.border = "1px solid #16a34a";
-  card.style.padding = "10px";
-  card.style.margin = "8px 0";
-  card.style.borderRadius = "8px";
-  card.style.background = "#ffffff";
-  const textP = document.createElement("p");
-  textP.style.margin = "0 0 6px 0";
-  const timeTag = ad.created_at ? " (" + ad.created_at + ")" : "";
-  textP.innerText = "📢 [ማስታወቂያ" + timeTag + "] " + ad.title + " — " + ad.description;
-  card.appendChild(textP);
-  if (ad.image_data) {
-    const img = document.createElement("img");
-    img.src = ad.image_data;
-    img.style.maxWidth = "220px";
-    img.style.maxHeight = "200px";
-    img.style.borderRadius = "6px";
-    img.style.display = "block";
-    card.appendChild(img);
-  }
-  chat.appendChild(card);
-}
-
-function submitAdToChat() {
-  const title = document.getElementById("adTitleInput").value.trim();
-  const desc = document.getElementById("adDescInput").value.trim();
-  const btn = document.getElementById("publishAdBtn");
-  if (!title || !desc) { alert("እባክዎ የማስታወቂያውን ርዕስ እና ዝርዝር ያስገቡ።"); return; }
-  btn.disabled = true;
-  btn.innerText = "⏳ በመጫን ላይ...";
-  fetch("/api/ads", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title: title, description: desc, image_data: selectedAdImageData })
-  })
-  .then(res => res.json())
-  .then(data => {
-    if (data.status === "ok" && data.ad) {
-      renderAdCard(data.ad);
-      document.getElementById("adTitleInput").value = "";
-      document.getElementById("adDescInput").value = "";
-      document.getElementById("adImageInput").value = "";
-      document.getElementById("adImagePreview").innerHTML = "";
-      selectedAdImageData = "";
-      closeAdBox();
-      speak("ማስታወቂያዎ በቋሚነት ተቀምጧል");
-    } else { alert("ማስታወቂያውን ማስቀመጥ አልተቻለም።"); }
-  })
-  .catch(() => alert("ከሰርቨር ጋር መገናኘት አልተቻለም።"))
-  .finally(() => { btn.disabled = false; btn.innerText = "🚀 ማስታወቂያውን አውጣ"; });
-}
-
 window.addEventListener("DOMContentLoaded", () => {
-  fetch("/api/ads")
-    .then(res => res.json())
-    .then(data => { if (data.ads && Array.isArray(data.ads)) data.ads.reverse().forEach(ad => renderAdCard(ad)); })
-    .catch(() => {});
+fetch("/api/ads").then(res => res.json()).then(data => { if (data.ads && Array.isArray(data.ads)) data.ads.reverse().forEach(ad => renderAdCard(ad)); }).catch(() => {});
 });
-
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/static/service-worker.js");
 </script>
 <script src="/static/voice.js"></script>
