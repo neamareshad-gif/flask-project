@@ -55,22 +55,19 @@
 </div>
 
 <div id="adBox" hidden style="border:2px solid #16a34a; padding:12px; margin-top:10px; border-radius:8px; background:#f0fdf4;">
-  <h3 id="adBoxTitle" style="margin-top:0;">📢 Advertising</h3>
+  <h3 id="adBoxTitle" style="margin-top:0;">📢 Advertising</h3>    
   <div id="adFormArea">
-    <input id="adTitleInput" type="text" placeholder="የማስታወቂያ ርዕስ (ምሳሌ፦ የምርት ስም)..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
-    <textarea id="adDescInput" rows="3" placeholder="ዝርዝር መልዕክት፣ ዋጋ እና ስልክ ቁጥር..." style="width:95%; padding:8px; margin-bottom:8px;"></textarea><br/>
+    <input id="adTitleInput" type="text" placeholder="የምርት ስም / ርዕስ (ምሳሌ፦ ጤፍ፣ ቡና)..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
+    <input id="adPriceInput" type="text" placeholder="ዋጋ (ምሳሌ፦ 12,000 ብር)..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
+    <input id="adPhoneInput" type="text" placeholder="ስልክ ቁጥር (ምሳሌ፦ 0911...)..." style="width:95%; padding:8px; margin-bottom:8px;" /><br/>
+    <textarea id="adDescInput" rows="2" placeholder="ተጨማሪ የምርት መግለጫ..." style="width:95%; padding:8px; margin-bottom:8px;"></textarea><br/>
     <label for="adImageInput" style="display:block; margin-bottom:4px; font-weight:bold;">🖼️ የምርት ፎቶ ይምረጡ (አማራጭ)፦</label>
     <input id="adImageInput" type="file" accept="image/*" onchange="previewAdImage(event)" style="margin-bottom:8px;" /><br/>
     <div id="adImagePreview" style="margin-bottom:8px;"></div>
     <button type="button" id="publishAdBtn" onclick="submitAdToChat()">🚀 ማስታወቂያውን አውጣ</button>
     <button type="button" onclick="closeAdBox()">✕ ዝጋ</button>
   </div>
-  <div id="otherServiceArea" hidden>
-    <p id="otherServiceText"></p>
-    <button type="button" onclick="closeAdBox()">✕ ዝጋ</button>
-  </div>
 </div>
-
 <script>
 let input = document.getElementById("input");
 let sendBtn = document.getElementById("send");
