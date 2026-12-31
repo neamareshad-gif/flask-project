@@ -152,6 +152,8 @@ def handle_ads():
 def ai():
     data = request.get_json(force=True)
 
+    lang = data.get("lang", "am-ET")
+
     print("DATA =", data)
 
     text = data.get("message") or data.get("text", "")
@@ -237,7 +239,7 @@ def ai():
             return jsonify({"response": f"Your name is {memory['name']} 😊"})
         else:
             return jsonify({"response": "I don't know your name yet 😊"})
-
+    
     # STEP 6 — Context Memory 🧠
     if text.startswith("i like "):
         item = text.replace("i like ", "", 1).strip()
@@ -383,9 +385,11 @@ def ai():
                 return jsonify({"response": ai_reply})
         except Exception as e:
             print("OpenAI Error:", e)
-
-    # 5. የመጨረሻ አማራጭ
-    return jsonify({"response": f"🤖 ስለ «{text}» መረጃ በመፈለግ ላይ ነኝ። የበለጠ ዝርዝር መልስ እንድሰጥዎ ጥያቄዎን በአጭሩ ይግለጹልኝ ወይም ከ App More ሚኒዩ አንዱን አገልግሎት ይምረጡ።"})
+    
+    # 5. የመጨረሻ አማራጭ (በተመረጠው ቋንቋ መሠረት)
+    if lang == "en-US":
+        return jsonify({"response": f"I am AbaMela AI. Please ask a short question or choose a service from App More to get detailed information about '{text}'."})
+    return jsonify({"response": f"ስለ «{text}» መረጃ በመፈለግ ላይ ነኝ። የበለጠ ዝርዝር መልስ እንድሰጥዎ ጥያቄዎን በአጭሩ ይግለጹልኝ ወይም ከ App More ሚኒዩ አንዱን አገልግሎት ይምረጡ።"})
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
