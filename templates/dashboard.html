@@ -150,10 +150,13 @@ let micBtn = document.getElementById("mic");
 let chat = document.getElementById("chat");
 let currentLang = "am-ET";
 let selectedAdImageData = "";
+let currentLang = "am-ET";
+let selectedAdImageData = "";
 
 function toggleLanguage() {
   currentLang = (currentLang === "am-ET") ? "en-US" : "am-ET";
-  addMessage("🌐 Language: " + currentLang);
+  addMessage("🌐 Language: " + (currentLang === "am-ET" ? "አማርኛ (am-ET)" : "English (en-US)"));
+  speak(currentLang === "am-ET" ? "ቋንቋ ወደ አማርኛ ተቀይሯል" : "Language switched to English");
 }
 
 micBtn.onclick = () => {
@@ -166,15 +169,35 @@ micBtn.onclick = () => {
 };
 
 function speak(text) {
-  // ኢሞጂዎችን እና ረጅም ምልክቶችን አጽድቶ ንጹህ ንባብ እንዲያነብ ያደርጋል
-  let cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}|]/gu, "").trim();
+  let cleanText = text.replace(/🤖|📢|💰|📞|🌾|☕|🏗️|🛢️|📍|🔐|🌟|🚀|🏑|🧠|🛡️|😊|👋|⏰|📅/g, "").trim();
   let speech = new SpeechSynthesisUtterance(cleanText);
-  // ተጠቃሚው en-US ከመረጠ በእንግሊዝኛ፣ am-ET ከሆነ በአማርኛ ያነባል
   speech.lang = (currentLang === "en-US") ? "en-US" : (/[\u1200-\u137F]/.test(cleanText) ? "am-ET" : "en-US");
-  speech.rate = 0.95; // ንባቡ ግልጽና የተረጋጋ እንዲሆን
+  speech.rate = 0.95;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);
 }
+
+function addMessage(text) {
+  let div = document.createElement("div");
+  div.innerText = text;
+  chat.appendChild(div);
+}
+
+sendBtn.onclick = () => {
+  let text = input.value;
+  if (!text) return;
+  input.value = "";
+  fetch("/api/ai", {
+    method: "POST",
+    body: JSON.stringify({ message: text, lang: currentLang }),
+    headers: { "Content-Type": "application/json" }
+  })
+  .then(res => res.json())
+  .then(data => {
+    addMessage("🤖 " + data.response);
+    setTimeout(() => speak(data.response), 200);
+  });
+};
 
 sendBtn.onclick = () => {
   let text = input.value;
