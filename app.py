@@ -151,7 +151,6 @@ def handle_ads():
 @app.route("/api/ai", methods=["POST"])
 def ai():
     data = request.get_json(force=True)
-
     lang = data.get("lang", "am-ET")
 
     print("DATA =", data)
