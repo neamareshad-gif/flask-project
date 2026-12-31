@@ -419,7 +419,23 @@ function submitAdToChat() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  fetch("/api/ads").then(res => res.json()).then(data => { if (data.ads && Array.isArray(data.ads)) data.ads.reverse().forEach(ad => renderAdCard(ad)); }).catch(() => {});
+  const savedUser = localStorage.getItem("abamela_user");
+  const welcomeCard = document.createElement("div");
+  welcomeCard.style.cssText = "background:#ecfdf5; border-left:5px solid #f59e0b; padding:12px; margin-bottom:10px; border-radius:8px;";
+  welcomeCard.innerHTML = `
+    <strong>🌟 ${savedUser ? "እንኳን ደህና ተመለሱ " + savedUser + "!" : "እንኳን ወደ AbaMelaAI በሰላም መጡ!"}</strong><br/>
+    <span style="font-size:13px; color:#065f46;">🛡️ <em>AbaMelaAI — የፈጠራ ችሎታን፣ ንግድንና የወደፊት ቴክኖሎጂን የሚገነባ ታማኝ የኢትዮጵያ AI ረዳት።</em></span>
+  `;
+  if (chat) chat.prepend(welcomeCard);
+
+  fetch("/api/ads")
+    .then(res => res.json())
+    .then(data => {
+      if (data.ads && Array.isArray(data.ads)) {
+        data.ads.reverse().forEach(ad => renderAdCard(ad));
+      }
+    })
+    .catch(() => {});
 });
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/static/service-worker.js");
