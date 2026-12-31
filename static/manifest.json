@@ -1,79 +1,42 @@
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 {
-  "name": "Aba Mela AI",
-  "short_name": "AbaMela",
+  "name": "AbaMelaAI - Smart Ethiopian AI Assistant",
+  "short_name": "AbaMelaAI",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#00ffcc",
-  "icons": [
-    {
-      "src": "icon.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    }
-  ]
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-{
-  "name": "Aba Mela AI",
-  "short_name": "AbaMela",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#000",
-  "theme_color": "#00ffcc",
+  "background_color": "#f3f7f4",
+  "theme_color": "#065f46",
   "icons": [
     {
       "src": "/static/icon.png",
       "sizes": "192x192",
       "type": "image/png"
+    },
+    {
+      "src": "/static/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
