@@ -150,8 +150,6 @@ let micBtn = document.getElementById("mic");
 let chat = document.getElementById("chat");
 let currentLang = "am-ET";
 let selectedAdImageData = "";
-let currentLang = "am-ET";
-let selectedAdImageData = "";
 
 function toggleLanguage() {
   currentLang = (currentLang === "am-ET") ? "en-US" : "am-ET";
@@ -169,7 +167,7 @@ micBtn.onclick = () => {
 };
 
 function speak(text) {
-  let cleanText = text.replace(/🤖|📢|💰|📞|🌾|☕|🏗️|🛢️|📍|🔐|🌟|🚀|🏑|🧠|🛡️|😊|👋|⏰|📅/g, "").trim();
+  let cleanText = text.replace(/[^\w\s\u1200-\u137F.,?!:;'"()-]/g, "").trim();
   let speech = new SpeechSynthesisUtterance(cleanText);
   speech.lang = (currentLang === "en-US") ? "en-US" : (/[\u1200-\u137F]/.test(cleanText) ? "am-ET" : "en-US");
   speech.rate = 0.95;
@@ -182,22 +180,6 @@ function addMessage(text) {
   div.innerText = text;
   chat.appendChild(div);
 }
-
-sendBtn.onclick = () => {
-  let text = input.value;
-  if (!text) return;
-  input.value = "";
-  fetch("/api/ai", {
-    method: "POST",
-    body: JSON.stringify({ message: text, lang: currentLang }),
-    headers: { "Content-Type": "application/json" }
-  })
-  .then(res => res.json())
-  .then(data => {
-    addMessage("🤖 " + data.response);
-    setTimeout(() => speak(data.response), 200);
-  });
-};
 
 sendBtn.onclick = () => {
   let text = input.value;
