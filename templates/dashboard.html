@@ -169,7 +169,9 @@ micBtn.onclick = () => {
 function speak(text) {
   let cleanText = text.replace(/[^\w\s\u1200-\u137F.,?!:;'"()-]/g, "").trim();
   let speech = new SpeechSynthesisUtterance(cleanText);
-  speech.lang = (currentLang === "en-US") ? "en-US" : (/[\u1200-\u137F]/.test(cleanText) ? "am-ET" : "en-US");
+ 
+ speech.lang = /[\u1200-\u137F]/.test(cleanText) ? "am-ET" : "en-US";
+ (/[\u1200-\u137F]/.test(cleanText) ? "am-ET" : "en-US");
   speech.rate = 0.95;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);
