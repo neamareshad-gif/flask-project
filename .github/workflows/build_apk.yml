@@ -19,9 +19,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Create Android Project
         run: |
           mkdir -p android_app/app/src/main/java/com/abamela/ai
@@ -44,3 +41,4 @@ jobs:
         with:
           name: AbaMelaAI-Final-APK
           path: android_app/app/build/outputs/apk/debug/app-debug.apk
+
