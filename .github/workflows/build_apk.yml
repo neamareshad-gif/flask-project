@@ -9,15 +9,19 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
+
+      - name: Accept Android Licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
 
       - name: Create Android Project
         run: |
@@ -27,18 +31,19 @@ jobs:
           printf 'rootProject.name = "AbaMelaAI"\ninclude ":app"\n' > android_app/settings.gradle
           printf 'buildscript {\n repositories { google(); mavenCentral() }\n dependencies { classpath "com.android.tools.build:gradle:8.2.2" }\n}\nallprojects {\n repositories { google(); mavenCentral() }\n}\n' > android_app/build.gradle
           printf 'plugins { id "com.android.application" }\nandroid {\n namespace "com.abamela.ai"\n compileSdk 34\n defaultConfig {\n  applicationId "com.abamela.ai"\n  minSdk 24\n  targetSdk 34\n  versionCode 1\n  versionName "1.0"\n }\n compileOptions {\n  sourceCompatibility JavaVersion.VERSION_17\n  targetCompatibility JavaVersion.VERSION_17\n }\n}\n' > android_app/app/build.gradle
-          printf '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.%https://s.com">\n <uses-permission android:name="android.permission.INTERNET" />\n <uses-permission android:name="android.permission.RECORD_AUDIO" />\n <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n <application android:allowBackup="true" android:icon="@drawable/ic_launcher" android:label="Aba Mela AI" android:theme="@android:style/Theme.NoTitleBar">\n  <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">\n   <intent-filter>\n    <action android:name="android.intent.action.MAIN" />\n    <category android:name="android.intent.category.LAUNCHER" />\n   </intent-filter>\n  </activity>\n </application>\n</manifest>\n' "android" > android_app/app/src/main/AndroidManifest.xml
-          printf 'package com.abamela.ai;\nimport android.Manifest;\nimport android.app.Activity;\nimport android.content.pm.PackageManager;\nimport android.os.Bundle;\nimport android.webkit.*;\npublic class MainActivity extends Activity {\n private WebView webView;\n @Override protected void onCreate(Bundle savedInstanceState) {\n  super.onCreate(savedInstanceState);\n  if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1); }\n  webView = new WebView(this);\n  WebSettings s = webView.getSettings();\n  s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setMediaPlaybackRequiresUserGesture(false);\n  webView.setWebViewClient(new WebViewClient());\n  webView.setWebChromeClient(new WebChromeClient() { @Override public void onPermissionRequest(final PermissionRequest r) { r.grant(r.getResources()); } });\n  webView.loadUrl("https://flask-project-1-idbz.%s.com");\n  setContentView(webView);\n }\n @Override public void onBackPressed() { if (webView.canGoBack()) webView.goBack(); else super.onBackPressed(); }\n}\n' "onrender" > android_app/app/src/main/java/com/abamela/ai/MainActivity.java
+          S="https://android.com"
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://%s">\n <uses-permission android:name="android.permission.INTERNET" />\n <uses-permission android:name="android.permission.RECORD_AUDIO" />\n <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n <application android:allowBackup="true" android:icon="@drawable/ic_launcher" android:label="Aba Mela AI" android:theme="@android:style/Theme.NoTitleBar">\n  <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">\n   <intent-filter>\n    <action android:name="android.intent.action.MAIN" />\n    <category android:name="android.intent.category.LAUNCHER" />\n   </intent-filter>\n  </activity>\n </application>\n</manifest>\n' "$S" > android_app/app/src/main/AndroidManifest.xml
+          U="https://onrender.com"
+          printf 'package com.abamela.ai;\nimport android.Manifest;\nimport android.app.Activity;\nimport android.content.pm.PackageManager;\nimport android.os.Bundle;\nimport android.webkit.*;\npublic class MainActivity extends Activity {\n private WebView webView;\n @Override protected void onCreate(Bundle savedInstanceState) {\n  super.onCreate(savedInstanceState);\n  if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1); }\n  webView = new WebView(this);\n  WebSettings s = webView.getSettings();\n  s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setMediaPlaybackRequiresUserGesture(false);\n  webView.setWebViewClient(new WebViewClient());\n  webView.setWebChromeClient(new WebChromeClient() { @Override public void onPermissionRequest(final PermissionRequest r) { r.grant(r.getResources()); } });\n  webView.loadUrl("https://%s");\n  setContentView(webView);\n }\n @Override public void onBackPressed() { if (webView.canGoBack()) webView.goBack(); else super.onBackPressed(); }\n}\n' "$U" > android_app/app/src/main/java/com/abamela/ai/MainActivity.java
 
       - name: Build Debug APK
         working-directory: android_app
         run: |
           gradle wrapper --gradle-version 8.5
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload Aba Mela AI APK
         uses: actions/upload-artifact@v4
         with:
           name: AbaMelaAI-Final-APK
           path: android_app/app/build/outputs/apk/debug/app-debug.apk
-
